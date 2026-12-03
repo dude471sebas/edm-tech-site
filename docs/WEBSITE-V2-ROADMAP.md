@@ -49,3 +49,8 @@ Passing build and regression tests, mobile/desktop review, both languages, image
 - Run 47054865144, commit 7e0fab47: job 144075596915 completed successfully on Ubuntu 24.04. Logs confirm PASS for fr and en at 320, 390, 768, 1024 and 1440 px (10/10). Build and Chromium installation passed.
 - Screenshot artifact 15693902465 contains 10 files (6,051,143 bytes); visual review remains pending. https://github.com/dude471sebas/edm-tech-site/actions/runs/47054865144/artifacts/15693902465
 - This validates locally served build output, not protected preview browser rendering or actual inquiry receipt. Dependency advisory investigation and production routing checks remain open. No production changes.
+
+## 2026-12-03 — Domain mapping and audit diagnostics
+- Vercel domain listing confirms verified edm-tech.ca redirects to www.edm-tech.ca; www.edm-tech.ca and edm-tech-site2.vercel.app are attached to project prj_36aC0DxJNMir4iqQbwKImagyrpMD with no branch override. Project summary omits custom domains; explicit domain listing resolves that discrepancy at configuration level. Public HTTP routing still needs verification.
+- Production deployment dpl_CqKY6Qo2gs2cfcM24d9HMCJD1zcZ remains READY, main dfccd561ebc276fad1659af33db4c683798223a6, marked rollback candidate. Preview SSO protection remains enabled. No production changes.
+- Commit 80a18295 adds a diagnostic npm audit JSON artifact to regression CI. Advisory details and remediation remain pending; diagnostic is non-blocking so build results remain distinguishable from audit findings. Future sample photography is not a release blocker; existing hero provenance and actual inquiry receipt remain open.
