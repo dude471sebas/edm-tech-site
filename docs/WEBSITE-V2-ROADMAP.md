@@ -30,3 +30,8 @@ Passing build and regression tests, mobile/desktop review, both languages, image
 - Kept inquiries email-based. Visitors can copy the business address or open their mail app with a localized subject. The page lists the information and drawings to include. Inbox receipt remains a release check.
 - Added a lockfile and GitHub Actions to build and test the localized output.
 - Vercel's domain-specific lookup confirmed www.edm-tech.ca is verified and attached to edm-tech-site_2. Before launch, confirm the current production deployment and rollback target, and run the browser and inquiry checks on the exact candidate.
+
+## 2026-12-03 — Browser validation infrastructure
+- Confirmed candidate 0db41cd Vercel READY and GitHub Actions run 47006111452 successful.
+- Added Chromium browser checks for both languages at 320, 390, 768, 1024 and 1440 px: image decoding, horizontal overflow, capability count, inquiry link, anchor navigation, language switching and runtime errors. Full-page screenshots are captured as CI artifacts.
+- Browser workflow introduced in 99c597a; execution and visual review pending. Local built-output checks do not substitute for protected deployed preview checks or email receipt.
