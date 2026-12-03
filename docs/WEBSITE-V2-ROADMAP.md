@@ -44,3 +44,8 @@ Passing build and regression tests, mobile/desktop review, both languages, image
 - Run 47047391213 logs confirm Playwright 1.51.1 rejects ubuntu26.04-x64; removing --with-deps did not resolve it. Regression run 47047391216 passed.
 - Pinned browser runner to Ubuntu 24.04 and restored system dependency installation in 7e0fab47. Await actual browser assertions and screenshots before marking validation passed.
 - npm audit summaries also report two vulnerabilities before Playwright installation and three afterward; investigate advisory details and scope before release. No production changes.
+
+## 2026-12-03 — Browser matrix passed
+- Run 47054865144, commit 7e0fab47: job 144075596915 completed successfully on Ubuntu 24.04. Logs confirm PASS for fr and en at 320, 390, 768, 1024 and 1440 px (10/10). Build and Chromium installation passed.
+- Screenshot artifact 15693902465 contains 10 files (6,051,143 bytes); visual review remains pending. https://github.com/dude471sebas/edm-tech-site/actions/runs/47054865144/artifacts/15693902465
+- This validates locally served build output, not protected preview browser rendering or actual inquiry receipt. Dependency advisory investigation and production routing checks remain open. No production changes.
