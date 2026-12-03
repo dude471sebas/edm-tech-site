@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import React from "react";
 
 const content = {
   fr: {
@@ -13,38 +13,35 @@ const content = {
     expertiseIntro: "Trois procédés complémentaires pour répondre à vos besoins de fabrication spécialisés.",
     services: [
       {
-  name: "Électroérosion à fil",
-  description: "Découpe de profils complexes, de fentes étroites et de géométries difficiles à réaliser par usinage conventionnel.",
-  machine: "Charmilles Robofil 240SL",
-  image: "/images/ChatGPT%20Image%20Nov%207%2C%202026%2C%2005_19_51%20PM.jpg",
-  projectTitle: "Ressort de précision à géométrie complexe",
-  projectDescription: "Ressort mécanique à profil mince fabriqué par électroérosion à fil, combinant flexibilité élastique contrôlée et géométrie complexe."
-},
+        name: "Électroérosion à fil",
+        description: "Découpe de profils internes et externes dans les matériaux conducteurs. Ce procédé convient aux fentes étroites et aux contours dans des pièces déjà trempées.",
+        machine: "Charmilles Robofil 240SL"
+      },
       {
         name: "Tournage CNC",
-        description: "Composants cylindriques de précision, prototypes et petites séries avec possibilités d’usinage à outils motorisés.",
+        description: "Tournage de prototypes et de petites séries. Les outils motorisés permettent de combiner des opérations de tournage, de perçage et de fraisage sur une pièce cylindrique.",
         machine: "Miyano BND-51C2"
       },
       {
         name: "Perçage par électroérosion",
-        description: "Perçage de petits diamètres et préparation de trous de départ pour la découpe au fil.",
+        description: "Perçage de petits trous dans les matériaux conducteurs, y compris les aciers trempés. Les trous de départ permettent de passer le fil pour découper un profil fermé.",
         machine: "Castek SD16"
       }
     ],
     applications: "Applications",
-    applicationsIntro: "Des solutions de fabrication pour les concepteurs, ingénieurs et équipes techniques.",
-    tags: [
-      "Prototypage",
-      "Profils complexes",
-      "Fentes étroites",
-      "Composants de précision",
-      "Petites séries"
+    applicationsIntro: "Exemples de pièces à discuter avec vos équipes de conception et de R-D.",
+    brand: "USINAGE DE PRÉCISION",
+    language: "Langue",
+    examples: [
+      ["Photonique et quantique", "Barillets optiques, bagues et supports d’alignement pour les bancs d’essai."],
+      ["Robotique et mécatronique", "Profils de préhenseurs, pièces de guidage et composants d’actionneurs."],
+      ["Instrumentation de précision", "Logements de capteurs, entretoises et pièces pour les montages d’essai."]
     ],
-    showcase: "Réalisations et démonstrations",
-    showcaseText: "Notre portfolio technique est en développement. Nous présenterons ici des pièces réellement usinées et des résultats documentés.",
+    inquiry: "Indiquez le matériau, la quantité, les dimensions ou tolérances critiques et la date souhaitée. Joignez un plan ou un modèle 3D si vous en avez un.",
+    subject: "Demande de fabrication – EDM-TECH",
     contactTitle: "Parlons de votre projet.",
     contactText: "Vous avez une pièce difficile à fabriquer ou souhaitez discuter d’une approche d’usinage? Contactez EDM-TECH pour une première évaluation.",
-    emailButton: "Nous contacter",
+    emailButton: "Ouvrir mon application de courriel",
     footer: "Fabrication de précision · Sherbrooke, Québec"
   },
   en: {
@@ -58,38 +55,35 @@ const content = {
     expertiseIntro: "Three complementary processes for specialized manufacturing requirements.",
     services: [
       {
-  name: "Wire EDM",
-  description: "Complex profiles, narrow slots and geometries that are difficult to produce with conventional machining.",
-  machine: "Charmilles Robofil 240SL",
-  image: "/images/ChatGPT%20Image%20Nov%207%2C%202026%2C%2005_19_51%20PM.jpg",
-  projectTitle: "Complex-Geometry Precision Spring",
-  projectDescription: "Thin-profile mechanical spring manufactured by wire EDM, featuring controlled elastic flexibility and intricate geometry."
-},
+        name: "Wire EDM",
+        description: "Cut internal and external profiles in conductive materials. Wire EDM is suited to narrow slots and intricate contours in parts that have already been hardened.",
+        machine: "Charmilles Robofil 240SL"
+      },
       {
         name: "CNC turning",
-        description: "Precision cylindrical components, prototypes and small batches, including live-tool machining capabilities.",
+        description: "Turn cylindrical prototypes and small batches. Live tooling allows turning, drilling and milling operations on the same part.",
         machine: "Miyano BND-51C2"
       },
       {
         name: "EDM drilling",
-        description: "Small-diameter drilling and starter-hole preparation for wire EDM cutting.",
+        description: "Drill small holes in conductive materials, including hardened steels. Starter holes allow the wire to pass through the part to cut an enclosed profile.",
         machine: "Castek SD16"
       }
     ],
     applications: "Applications",
-    applicationsIntro: "Manufacturing solutions for designers, engineers and technical teams.",
-    tags: [
-      "Prototyping",
-      "Complex profiles",
-      "Narrow slots",
-      "Precision components",
-      "Small batches"
+    applicationsIntro: "Examples of components we can discuss with engineering and R&D teams.",
+    brand: "PRECISION MANUFACTURING",
+    language: "Language",
+    examples: [
+      ["Photonics and quantum technology", "Optical barrels, rings and alignment mounts for test setups."],
+      ["Robotics and mechatronics", "Gripper profiles, guide components and actuator parts."],
+      ["Precision instrumentation", "Sensor housings, spacers and components for test fixtures."]
     ],
-    showcase: "Work and demonstrations",
-    showcaseText: "Our technical portfolio is in development. This section will feature actual machined parts and documented manufacturing results.",
+    inquiry: "Include the material, quantity, critical dimensions or tolerances, and your requested delivery date. Attach a drawing or 3D model if available.",
+    subject: "Manufacturing inquiry – EDM-TECH",
     contactTitle: "Let's discuss your project.",
     contactText: "Have a difficult-to-machine component or want to explore a manufacturing approach? Contact EDM-TECH for an initial discussion.",
-    emailButton: "Contact us",
+    emailButton: "Open my email app",
     footer: "Precision manufacturing · Sherbrooke, Québec"
   }
 };
@@ -133,15 +127,14 @@ const styles = `
   .nav a { font-size: 13px; color: #c9cdd0; }
   .nav a:hover { color: #d49b70; }
   .language { display: flex; border: 1px solid #60544b; border-radius: 5px; overflow: hidden; }
-  .language button {
-    padding: 9px 12px;
-    background: transparent;
-    color: #e5e0dc;
-    border: none;
-    cursor: pointer;
+  .language a { padding: 12px; color: #e5e0dc; }
+  .language a.active { background: #c58a5e; color: #15191c; font-weight: bold; }
+  :focus-visible { outline: 2px solid #f0bb92; outline-offset: 3px; }
+  section { scroll-margin-top: 90px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
-  .language button.active { background: #c58a5e; color: #15191c; font-weight: bold; }
-  
+
 .hero-layout {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -199,51 +192,21 @@ const styles = `
   .lead { color: #b6bdc0; line-height: 1.7; max-width: 730px; }
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 38px; }
   .card { padding: 30px; background: #22282c; border: 1px solid #3b4347; border-radius: 6px; }
-  
-.capability-image {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  border-radius: 6px;
-  margin-bottom: 20px;
-  border: 1px solid #49423b;
-}
 
-.capability-project {
-  margin: 20px 0;
-  padding-top: 16px;
-  border-top: 1px solid #49423b;
-}
-
-.capability-project h4 {
-  color: #c58a5e;
-  font-size: 15px;
-  margin: 0 0 10px;
-}
-
-.capability-project p {
-  color: #b6bdc0;
-  font-size: 14px;
-  line-height: 1.6;
-  min-height: auto;
-  margin: 0;
-}
   .accent { width: 40px; height: 3px; background: #c58a5e; margin-bottom: 28px; }
   .card h3 { font-size: 22px; }
-  .card p { font-size: 14px; color: #b6bdc0; line-height: 1.7; min-height: 100px; }
-  .machine { font-size: 12px; color: #d49b70; }
+  .card p { font-size: 16px; color: #b6bdc0; line-height: 1.7; }
+  .machine { font-size: 14px; color: #d49b70; }
   .muted { background: #1c2124; }
-  .tags { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .tag { padding: 12px 16px; border: 1px solid #515a5e; border-radius: 4px; font-size: 13px; }
   .contact { background: linear-gradient(120deg, #302922, #191e21); }
   .contact .button { margin-top: 20px; }
   footer { padding: 30px 0; color: #a6afb2; font-size: 13px; }
   .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
   @media (max-width: 800px) {
     .header-inner { flex-wrap: wrap; padding: 18px 0; }
-    .nav { order: 3; width: 100%; flex-wrap: wrap; gap: 15px; }
+    .nav { order: 3; width: 100%; flex-wrap: wrap; gap: 8px 16px; }
+    .nav a { padding: 8px 0; }
+    section { padding: 60px 0; scroll-margin-top: 150px; }
     .hero { padding: 75px 0; }
     .cards { grid-template-columns: 1fr; }
     .card p { min-height: auto; }
@@ -251,24 +214,9 @@ const styles = `
   }
 `;
 
-export default function App() {
-  const [lang, setLang] = useState(
-    () => window.location.pathname.startsWith("/en") ? "en" : "fr"
-  );
-
+export default function App({ lang }) {
   const t = content[lang];
-
-  useEffect(() => {
-    document.documentElement.lang = lang === "fr" ? "fr-CA" : "en-CA";
-    document.title = lang === "fr"
-      ? "EDM-TECH | Usinage de précision"
-      : "EDM-TECH | Precision Manufacturing";
-  }, [lang]);
-
-  function changeLanguage(next) {
-    setLang(next);
-    window.history.replaceState(null, "", `/${next}/${window.location.hash}`);
-  }
+  const email = "info@edm-tech.ca";
 
   return (
     <div className="site">
@@ -278,7 +226,7 @@ export default function App() {
         <div className="container header-inner">
           <a className="brand" href="#home">
             <strong>EDM-TECH</strong>
-            <small>PRECISION MANUFACTURING</small>
+            <small>{t.brand}</small>
           </a>
 
           <nav className="nav">
@@ -292,115 +240,92 @@ export default function App() {
             ))}
           </nav>
 
-          <div className="language" aria-label="Language">
-            <button
-              className={lang === "fr" ? "active" : ""}
-              onClick={() => changeLanguage("fr")}
-            >
-              FR
-            </button>
-            <button
-              className={lang === "en" ? "active" : ""}
-              onClick={() => changeLanguage("en")}
-            >
-              EN
-            </button>
-          </div>
+          <nav className="language" aria-label={t.language}>
+            {["fr", "en"].map((locale) => (
+              <a
+                key={locale}
+                className={lang === locale ? "active" : undefined}
+                href={`/${locale}/`}
+                hrefLang={`${locale}-CA`}
+                lang={`${locale}-CA`}
+                aria-current={lang === locale ? "page" : undefined}
+              >
+                {locale.toUpperCase()}
+              </a>
+            ))}
+          </nav>
         </div>
       </header>
 
       <main>
-        
-<section className="hero" id="home">
-  <div className="container hero-layout">
-    <div>
-      <div className="eyebrow">{t.eyebrow}</div>
-      <h1>{t.title}</h1>
-      <p className="intro">{t.intro}</p>
+        <section className="hero" id="home">
+          <div className="container hero-layout">
+            <div>
+              <div className="eyebrow">{t.eyebrow}</div>
+              <h1>{t.title}</h1>
+              <p className="intro">{t.intro}</p>
 
-      <div className="buttons">
-        <a className="button primary" href="#contact">
-          {t.contactButton}
-        </a>
-        <a className="button secondary" href="#expertise">
-          {t.exploreButton}
-        </a>
-      </div>
-    </div>
+              <div className="buttons">
+                <a className="button primary" href="#contact">
+                  {t.contactButton}
+                </a>
+                <a className="button secondary" href="#expertise">
+                  {t.exploreButton}
+                </a>
+              </div>
+            </div>
 
-    <div>
-      <img
-        className="hero-image"
-        src="/images/ChatGPT%20Image%20Nov%207%2C%202026%2C%2005_20_17%20PM.jpg"
-        alt={
-          lang === "fr"
-            ? "Capteur de pression et d'humidité conçu et fabriqué sur mesure"
-            : "Custom-engineered pressure and humidity sensor"
-        }
-      />
-      <div className="hero-caption">
-        {lang === "fr"
-          ? "CONCEPTION ET FABRICATION SUR MESURE"
-          : "CUSTOM ENGINEERING & MANUFACTURING"}
-      </div>
-    </div>
-  </div>
-</section>
-
+            <div>
+              <img
+                className="hero-image"
+                fetchpriority="high"
+                src="/images/custom-sensor-1200.webp"
+                srcSet="/images/custom-sensor-640.webp 640w, /images/custom-sensor-1200.webp 1200w"
+                sizes="(max-width: 800px) 92vw, (max-width: 1239px) 40vw, 492px"
+                alt={
+                  lang === "fr"
+                    ? "Capteur de pression et d'humidité conçu et fabriqué sur mesure"
+                    : "Custom-engineered pressure and humidity sensor"
+                }
+              />
+              <div className="hero-caption">
+                {lang === "fr"
+                  ? "CONCEPTION ET FABRICATION SUR MESURE"
+                  : "CUSTOM ENGINEERING & MANUFACTURING"}
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section id="expertise">
           <div className="container">
             <h2>{t.expertise}</h2>
             <p className="lead">{t.expertiseIntro}</p>
-
-           
-<div className="cards">
-  {t.services.map((service) => (
-    <article className="card" key={service.machine}>
-      {service.image && (
-        <img
-          className="capability-image"
-          src={service.image}
-          alt={service.projectTitle || service.name}
-        />
-      )}
-
-      <div className="accent"></div>
-      <h3>{service.name}</h3>
-      <p>{service.description}</p>
-
-      {service.projectTitle && (
-        <div className="capability-project">
-          <h4>{service.projectTitle}</h4>
-          <p>{service.projectDescription}</p>
-        </div>
-      )}
-
-      <span className="machine">{service.machine}</span>
-    </article>
-  ))}
-</div>
-</div>
-</section>
-
-
-        <section className="muted" id="applications">
-          <div className="container">
-            <h2>{t.applications}</h2>
-            <p className="lead">{t.applicationsIntro}</p>
-
-            <div className="tags">
-              {t.tags.map((tag) => (
-                <span className="tag" key={tag}>{tag}</span>
+            <div className="cards">
+              {t.services.map((service) => (
+                <article className="card" key={service.machine}>
+                  <div className="accent" />
+                  <h3>{service.name}</h3>
+                  <span className="machine">{service.machine}</span>
+                  <p>{service.description}</p>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="showcase">
-          <div className="container">
-            <h2>{t.showcase}</h2>
-            <p className="lead">{t.showcaseText}</p>
+        <section className="muted" id="applications">
+          <div className="container" id="showcase">
+            <h2>{t.applications}</h2>
+            <p className="lead">{t.applicationsIntro}</p>
+            <div className="cards">
+              {t.examples.map(([title, description]) => (
+                <article className="card" key={title}>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -408,7 +333,9 @@ export default function App() {
           <div className="container">
             <h2>{t.contactTitle}</h2>
             <p className="lead">{t.contactText}</p>
-            <a className="button primary" href="mailto:info@edm-tech.ca">
+            <p className="lead">{t.inquiry}</p>
+            <p><a href={`mailto:${email}`}>{email}</a></p>
+            <a className="button primary" href={`mailto:${email}?subject=${encodeURIComponent(t.subject)}`}>
               {t.emailButton}
             </a>
           </div>

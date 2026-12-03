@@ -22,3 +22,11 @@ Target: 2026-12-09, conditional on validation.
 
 ## Release gates
 Passing build and regression tests, mobile/desktop review, both languages, image provenance, inquiry delivery, SEO, production mapping and rollback verification. Preserve current production until replacement is validated.
+
+## 2026-12-02 — Release candidate
+- Completed the three capability cards and added bilingual application examples by industry. Removed the unverified spring example from the page. Add documented EDM-TECH work as it becomes available.
+- Retained the custom sensor composition and served two smaller WebP sizes from the existing image.
+- Published French and English HTML at build time with canonical links, language alternates and a sitemap. The root serves French and points its canonical to /fr/.
+- Kept inquiries email-based. Visitors can copy the business address or open their mail app with a localized subject. The page lists the information and drawings to include. Inbox receipt remains a release check.
+- Added a lockfile and GitHub Actions to build and test the localized output.
+- Vercel's domain-specific lookup confirmed www.edm-tech.ca is verified and attached to edm-tech-site_2. Before launch, confirm the current production deployment and rollback target, and run the browser and inquiry checks on the exact candidate.
