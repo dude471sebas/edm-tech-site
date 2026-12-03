@@ -61,3 +61,9 @@ Passing build and regression tests, mobile/desktop review, both languages, image
 - Public HTTP checks confirmed the apex resolves through www.edm-tech.ca and the final homepage returned HTTP 200. Retain dpl_CqKY6Qo2gs2cfcM24d9HMCJD1zcZ as the rollback candidate and reverify live mapping immediately before release.
 - npm audit identified advisories in Vite and esbuild. Updated Vite to 6.4.6 and resolved esbuild to 0.25.12. Installed Playwright 1.65.2 from the lockfile in browser CI. Local build and both regression tests passed, and npm audit reported zero vulnerabilities. Verify the new commit's CI and protected Vercel preview before promotion.
 - Open gates: confirm business inbox receipt and the published sensor image's provenance, review CI screenshots, and validate the exact release candidate. Launch remains December 9 subject to these gates.
+
+## 2026-12-03 — Patched candidate validation
+- Candidate aa512c6c19189ede7671a57526ce1a33560ee781: [regression CI](https://github.com/dude471sebas/edm-tech-site/actions/runs/47110706801) and [browser CI](https://github.com/dude471sebas/edm-tech-site/actions/runs/47110706960) completed successfully.
+- Protected [preview dpl_E4SD6tuYMhWZrLugy41q6umAo52R](https://vercel.com/sebastien-ouellets-projects/edm-tech-site_2/E4SD6tuYMhWZrLugy41q6umAo52R): /fr/, /en/ and /sitemap.xml returned HTTP 200. Both localized HTML responses matched the local build byte for byte. Reviewed French and English screenshots from that build at 390 and 1440 px.
+- Inquiry link and recipient verified. Actual receipt in the business inbox and source confirmation for the existing sensor image remain open.
+- A separate December 9 release run could not be scheduled because all five automation slots are occupied. The hourly QA automation retains its read-only remit. Resume this Work session for launch after the outstanding confirmations.
