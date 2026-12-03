@@ -35,3 +35,7 @@ Passing build and regression tests, mobile/desktop review, both languages, image
 - Confirmed candidate 0db41cd Vercel READY and GitHub Actions run 47006111452 successful.
 - Added Chromium browser checks for both languages at 320, 390, 768, 1024 and 1440 px: image decoding, horizontal overflow, capability count, inquiry link, anchor navigation, language switching and runtime errors. Full-page screenshots are captured as CI artifacts.
 - Browser workflow introduced in 99c597a; execution and visual review pending. Local built-output checks do not substitute for protected deployed preview checks or email receipt.
+
+## 2026-12-03 — Browser CI troubleshooting
+- Run 47040008237: npm ci, build and Playwright package installation passed; Chromium installation with system dependencies failed before browser assertions ran. No screenshots produced.
+- Removed redundant --with-deps installation on hosted Ubuntu runner as a targeted retry; exact underlying installation error not available from job metadata. Browser validation remains pending until the replacement workflow succeeds.
