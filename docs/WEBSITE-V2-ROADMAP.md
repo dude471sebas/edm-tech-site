@@ -39,3 +39,8 @@ Passing build and regression tests, mobile/desktop review, both languages, image
 ## 2026-12-03 — Browser CI troubleshooting
 - Run 47040008237: npm ci, build and Playwright package installation passed; Chromium installation with system dependencies failed before browser assertions ran. No screenshots produced.
 - Removed redundant --with-deps installation on hosted Ubuntu runner as a targeted retry; exact underlying installation error not available from job metadata. Browser validation remains pending until the replacement workflow succeeds.
+
+## 2026-12-03 — Browser CI root cause
+- Run 47047391213 logs confirm Playwright 1.51.1 rejects ubuntu26.04-x64; removing --with-deps did not resolve it. Regression run 47047391216 passed.
+- Pinned browser runner to Ubuntu 24.04 and restored system dependency installation in 7e0fab47. Await actual browser assertions and screenshots before marking validation passed.
+- npm audit summaries also report two vulnerabilities before Playwright installation and three afterward; investigate advisory details and scope before release. No production changes.
