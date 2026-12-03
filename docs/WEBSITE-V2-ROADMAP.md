@@ -1,0 +1,24 @@
+# Website v2 — release log and roadmap
+
+Target: 2026-12-09, conditional on validation.
+
+## 2026-12-02 — Initial audit
+- GitHub read/write permissions confirmed; website-v2 is nine commits ahead of main, zero behind at audit.
+- React 18 / Vite 4; Vercel Node 22.
+- Existing preview a64d9cbb2ac236ece9b4718eae83c536e6325620 reported READY; browser validation pending.
+- Vercel project edm-tech-site_2; www.edm-tech.ca verified by domain lookup. Project summary domain list differs; reconcile production mapping before release. No domain changes made.
+- Preserve hero, charcoal/copper identity and existing history.
+- App.jsx contains bilingual content, three capability cards (two incomplete), placeholder portfolio, mailto inquiry and basic responsive CSS. Static index lacks localized SEO. No test script in package.json.
+- Image filenames suggest possible AI processing; provenance unverified. Do not represent unverified images or third-party work as EDM-TECH projects.
+- Public repository: never commit credentials or confidential customer material.
+
+## Next milestones
+1. Complete capability content in fr-CA and en-CA; no unsupported tolerances or certifications.
+2. Replace placeholder portfolio with verified examples or clearly labeled application possibilities; future samples not launch blockers.
+3. Add structured inquiry workflow to info@edm-tech.ca; verify delivery before claiming it works.
+4. Localized metadata, crawlable language URLs, mobile accessibility and image optimization.
+5. Build and regression tests; validate protected preview using authorized access.
+6. Verify production domain mapping and rollback target; release only validated build.
+
+## Release gates
+Passing build and regression tests, mobile/desktop review, both languages, image provenance, inquiry delivery, SEO, production mapping and rollback verification. Preserve current production until replacement is validated.
