@@ -123,9 +123,13 @@ for (const [locale, expected] of Object.entries(locales)) {
     assert.ok(page.includes('href="mailto:info@edm-tech.ca?subject='));
     assert.ok(page.includes('data-copy-email="info@edm-tech.ca"'));
     assert.ok(page.includes('rel="canonical" href="https://www.edm-tech.ca/' + locale + '/"'));
-    assert.ok(page.includes(locale === 'fr' ? 'href="/fr/veille/"' : 'href="/en/brief/"'));
-    assert.ok(page.includes(locale === 'fr' ? 'Ouvrir la veille' : 'Open the brief'));
-    assert.ok(page.includes(locale === 'fr' ? 'Veille du matin' : 'Morning Pitstop'));
+    assert.ok(page.includes(locale === 'fr' ? 'href="/fr/revue/"' : 'href="/en/brief/"'));
+    assert.ok(page.includes(locale === 'fr' ? 'Ouvrir la revue' : 'Open the brief'));
+    assert.ok(page.includes(locale === 'fr' ? 'Revue technique' : 'Morning Pitstop'));
+    if (locale === 'fr') {
+      assert.equal(page.includes('Veille'), false);
+      assert.equal(page.includes('/fr/veille'), false);
+    }
     assert.ok(page.includes('id="pitstop-teaser"'));
     for (const alternate of ['fr', 'en']) {
       assert.ok(page.includes('hreflang="' + alternate + '-CA"'));
@@ -155,18 +159,31 @@ test('root, sitemap and robots remain crawlable', async () => {
   assert.ok(root.includes('rel="canonical" href="https://www.edm-tech.ca/fr/"'));
   assert.ok(sitemap.includes('https://www.edm-tech.ca/fr/'));
   assert.ok(sitemap.includes('https://www.edm-tech.ca/en/'));
-  assert.ok(sitemap.includes('https://www.edm-tech.ca/fr/veille/'));
+  assert.ok(sitemap.includes('https://www.edm-tech.ca/fr/revue/'));
   assert.ok(sitemap.includes('https://www.edm-tech.ca/en/brief/'));
+  assert.equal(sitemap.includes('/fr/veille'), false);
   assert.ok(robots.includes('Sitemap: https://www.edm-tech.ca/sitemap.xml'));
+});
+
+test('legacy French veille routes permanently redirect to revue', async () => {
+  const config = JSON.parse(await readFile('vercel.json', 'utf8'));
+  const sources = ['/fr/veille', '/fr/veille/'];
+  for (const source of sources) {
+    const redirect = config.redirects.find((entry) => entry.source === source);
+    assert.ok(redirect, 'missing redirect for ' + source);
+    assert.equal(redirect.destination, '/fr/revue/');
+    assert.equal(redirect.permanent, true);
+  }
+  await assert.rejects(() => stat('dist/fr/veille/index.html'));
 });
 
 const pitstopLocales = {
   fr: {
-    path: 'fr/veille',
-    canonical: 'https://www.edm-tech.ca/fr/veille/',
+    path: 'fr/revue',
+    canonical: 'https://www.edm-tech.ca/fr/revue/',
     alternate: 'https://www.edm-tech.ca/en/brief/',
-    title: 'Veille du matin | EDM-TECH Sherbrooke',
-    nav: 'Veille',
+    title: 'Revue technique | EDM-TECH Sherbrooke',
+    nav: 'Revue',
     filters: ['Tous', 'Électroérosion à fil', 'Flexures et robotique', 'Photonique', 'Quantique'],
     guides: [
       'Rayon intérieur minimal et saignée en électroérosion à fil (fil standard 0,25 mm)',
@@ -185,7 +202,7 @@ const pitstopLocales = {
   en: {
     path: 'en/brief',
     canonical: 'https://www.edm-tech.ca/en/brief/',
-    alternate: 'https://www.edm-tech.ca/fr/veille/',
+    alternate: 'https://www.edm-tech.ca/fr/revue/',
     title: 'Morning Pitstop | EDM-TECH Sherbrooke',
     nav: 'Brief',
     filters: ['All', 'Wire EDM', 'Flexures &amp; Robotics', 'Photonics', 'Quantum'],
@@ -236,10 +253,16 @@ for (const [locale, expected] of Object.entries(pitstopLocales)) {
     assert.ok(page.includes('lang="' + locale + '-CA"'));
     assert.ok(page.includes('<title>' + expected.title + '</title>'));
     assert.ok(page.includes('rel="canonical" href="' + expected.canonical + '"'));
-    assert.ok(page.includes('hreflang="fr-CA" href="https://www.edm-tech.ca/fr/veille/"'));
+    assert.ok(page.includes('hreflang="fr-CA" href="https://www.edm-tech.ca/fr/revue/"'));
     assert.ok(page.includes('hreflang="en-CA" href="https://www.edm-tech.ca/en/brief/"'));
-    assert.ok(page.includes('href="' + (locale === 'fr' ? '/en/brief/' : '/fr/veille/') + '"'));
+    assert.ok(page.includes('href="' + (locale === 'fr' ? '/en/brief/' : '/fr/revue/') + '"'));
     assert.ok(page.includes('>' + expected.nav + '<'));
+    if (locale === 'fr') {
+      assert.ok(page.includes('<h1>Revue technique</h1>'));
+      assert.ok(page.includes('REVUE TECHNIQUE'));
+      assert.equal(page.includes('Veille'), false);
+      assert.equal(page.includes('/fr/veille'), false);
+    }
     assert.ok(page.includes('editionDate') === false);
     assert.ok(page.includes('2026-12-28'));
     for (const filter of expected.filters) {

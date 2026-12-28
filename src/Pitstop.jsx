@@ -5,8 +5,8 @@ const MM_PER_IN = 25.4;
 
 const copy = {
   fr: {
-    kicker: "VEILLE DU MATIN  /  ÉDITION",
-    title: "Veille du matin",
+    kicker: "REVUE TECHNIQUE  /  ÉDITION",
+    title: "Revue technique",
     intro: "Lectures d’ingénierie, guides d’atelier et outils d’établi pour les équipes de conception, de R-D et d’approvisionnement. Chaque fiche renvoie à la source; EDM-TECH n’en reproduit pas le texte.",
     edition: "Édition",
     feedTitle: "Fil du matin",

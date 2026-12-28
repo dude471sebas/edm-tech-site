@@ -23,17 +23,17 @@ const pages = {
   },
   pitstop: {
     fr: {
-      title: 'Veille du matin | EDM-TECH Sherbrooke',
-      description: 'Veille du matin EDM-TECH: lectures d’ingénierie, guides d’électroérosion à fil et outils d’établi pour la conception, la R-D et l’approvisionnement.',
-      canonical: '/fr/veille/',
-      fr: '/fr/veille/',
+      title: 'Revue technique | EDM-TECH Sherbrooke',
+      description: 'Revue technique EDM-TECH: lectures d’ingénierie, guides d’électroérosion à fil et outils d’établi pour la conception, la R-D et l’approvisionnement.',
+      canonical: '/fr/revue/',
+      fr: '/fr/revue/',
       en: '/en/brief/'
     },
     en: {
       title: 'Morning Pitstop | EDM-TECH Sherbrooke',
       description: 'EDM-TECH Morning Pitstop: engineering reads, wire EDM shop guides and bench tools for design, R&D and procurement teams.',
       canonical: '/en/brief/',
-      fr: '/fr/veille/',
+      fr: '/fr/revue/',
       en: '/en/brief/'
     }
   }
@@ -43,7 +43,7 @@ const routes = [
   { path: '', lang: 'fr', page: 'home' },
   { path: 'fr', lang: 'fr', page: 'home' },
   { path: 'en', lang: 'en', page: 'home' },
-  { path: 'fr/veille', lang: 'fr', page: 'pitstop' },
+  { path: 'fr/revue', lang: 'fr', page: 'pitstop' },
   { path: 'en/brief', lang: 'en', page: 'pitstop' }
 ];
 

@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/fr/veille",
+      "destination": "/fr/revue/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/veille/",
+      "destination": "/fr/revue/",
+      "permanent": true
+    }
+  ]
+}

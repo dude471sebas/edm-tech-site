@@ -91,7 +91,7 @@ try {
       await page.waitForFunction(() => location.hash === '#approach');
       await page.locator('.nav a[href="#why"]').click();
       await page.waitForFunction(() => location.hash === '#why');
-      const pitstopHref = lang === 'fr' ? '/fr/veille/' : '/en/brief/';
+      const pitstopHref = lang === 'fr' ? '/fr/revue/' : '/en/brief/';
       await page.locator('#pitstop-teaser a.button').click();
       await page.waitForURL('**' + pitstopHref);
       assert.equal(await page.locator('.pitstop-item').count(), 4);
@@ -108,7 +108,7 @@ try {
 
   for (const width of [320, 390, 768, 1024, 1440]) {
     for (const lang of ['fr', 'en']) {
-      const path = lang === 'fr' ? '/fr/veille/' : '/en/brief/';
+      const path = lang === 'fr' ? '/fr/revue/' : '/en/brief/';
       const context = await browser.newContext({ viewport: { width, height: 900 } });
       const page = await context.newPage();
       const errors = [];
@@ -149,7 +149,7 @@ try {
       await page.locator('#rect-length').dispatchEvent('input');
       assert.notEqual(await page.locator('#rect-g').textContent(), defaultMass);
 
-      const otherPath = lang === 'fr' ? '/en/brief/' : '/fr/veille/';
+      const otherPath = lang === 'fr' ? '/en/brief/' : '/fr/revue/';
       await page.locator('.language a[href="' + otherPath + '"]').click();
       await page.waitForURL('**' + otherPath);
       assert.equal(await page.locator('html').getAttribute('lang'), (lang === 'fr' ? 'en' : 'fr') + '-CA');
@@ -161,14 +161,29 @@ try {
 
   const noJs = await browser.newContext({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
   const noJsPage = await noJs.newPage();
-  const noJsResponse = await noJsPage.goto(origin + '/fr/veille/');
+  const noJsResponse = await noJsPage.goto(origin + '/fr/revue/');
   assert.equal(noJsResponse.status(), 200);
+  assert.equal(await noJsPage.locator('h1').textContent(), 'Revue technique');
   assert.equal(await noJsPage.locator('.pitstop-item').count(), 4);
   assert.equal(await noJsPage.locator('.guide').count(), 3);
   await noJsPage.locator('.pitstop-filter label[for="cat-quantum"]').click();
   assert.equal(await noJsPage.locator('.pitstop-item:visible').count(), 1);
   await noJs.close();
   console.log('PASS pitstop no-js filter');
+
+  for (const legacyPath of ['/fr/veille', '/fr/veille/']) {
+    const redirectResponse = await fetch(origin + legacyPath, { redirect: 'manual' });
+    assert.equal(redirectResponse.status, 308, legacyPath + ' status');
+    assert.equal(new URL(redirectResponse.headers.get('location'), origin).pathname, '/fr/revue/');
+  }
+  const redirected = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  const redirectedPage = await redirected.newPage();
+  const redirectedResponse = await redirectedPage.goto(origin + '/fr/veille/');
+  assert.equal(redirectedResponse.status(), 200);
+  assert.equal(new URL(redirectedPage.url()).pathname, '/fr/revue/');
+  assert.equal(await redirectedPage.locator('h1').textContent(), 'Revue technique');
+  await redirected.close();
+  console.log('PASS legacy /fr/veille redirect');
 } finally {
   await browser?.close();
   server.kill();

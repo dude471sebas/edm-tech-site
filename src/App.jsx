@@ -6,7 +6,7 @@ const content = {
     skip: "Aller au contenu",
     navHome: [
       ["Accueil", "#home"],
-      ["Veille", "/fr/veille/"],
+      ["Revue", "/fr/revue/"],
       ["Expertise", "#expertise"],
       ["Applications", "#applications"],
       ["Approche", "#approach"],
@@ -15,17 +15,17 @@ const content = {
     ],
     navPitstop: [
       ["Accueil", "/fr/"],
-      ["Veille", "/fr/veille/"],
+      ["Revue", "/fr/revue/"],
       ["Expertise", "/fr/#expertise"],
       ["Applications", "/fr/#applications"],
       ["Approche", "/fr/#approach"],
       ["Pourquoi", "/fr/#why"],
       ["Contact", "/fr/#contact"]
     ],
-    pitstopTeaserKicker: "VEILLE DU MATIN",
-    pitstopTeaserTitle: "Veille du matin",
+    pitstopTeaserKicker: "REVUE TECHNIQUE",
+    pitstopTeaserTitle: "Revue technique",
     pitstopTeaserText: "Lectures d’ingénierie, guides d’atelier et outils d’établi pour préparer une pièce avant la demande de prix.",
-    pitstopTeaserCta: "Ouvrir la veille",
+    pitstopTeaserCta: "Ouvrir la revue",
     eyebrow: "SHERBROOKE · QUÉBEC",
     title: "L’usinage de précision pour vos défis techniques.",
     intro: "Électroérosion à fil, tournage CNC et perçage par électroérosion pour les prototypes, les pièces complexes et les petites séries.",
@@ -707,7 +707,7 @@ const styles = `
 `;
 
 function localePath(locale, page) {
-  if (page === "pitstop") return locale === "fr" ? "/fr/veille/" : "/en/brief/";
+  if (page === "pitstop") return locale === "fr" ? "/fr/revue/" : "/en/brief/";
   return "/" + locale + "/";
 }
 
@@ -716,7 +716,7 @@ export default function App({ lang, page = "home" }) {
   const email = "info@edm-tech.ca";
   const nav = page === "pitstop" ? t.navPitstop : t.navHome;
   const homeHref = page === "pitstop" ? "/" + lang + "/" : "#home";
-  const pitstopHref = lang === "fr" ? "/fr/veille/" : "/en/brief/";
+  const pitstopHref = lang === "fr" ? "/fr/revue/" : "/en/brief/";
 
   return (
     <div className="site">
