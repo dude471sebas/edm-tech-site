@@ -47,5 +47,92 @@
         });
       })();
     </script>
+    <script>
+      (function () {
+        var MM_PER_IN = 25.4;
+        var LB = 453.59237;
+        function locale() {
+          return document.documentElement.lang.indexOf("fr") === 0 ? "fr-CA" : "en-CA";
+        }
+        function fmt(value, digits) {
+          return Number(value).toLocaleString(locale(), {
+            minimumFractionDigits: digits,
+            maximumFractionDigits: digits
+          });
+        }
+        function el(id) { return document.getElementById(id); }
+        function num(id) {
+          var node = el(id);
+          return node ? Number(node.value) : NaN;
+        }
+        function setText(id, value) {
+          var node = el(id);
+          if (node) node.textContent = value;
+        }
+        function updateKerf() {
+          var wire = el("wire-diameter");
+          var gap = el("spark-gap");
+          if (!wire || !gap) return;
+          var diameter = Number(wire.options[wire.selectedIndex].getAttribute("data-diameter"));
+          var spark = Number(gap.value);
+          if (!isFinite(diameter) || !isFinite(spark)) return;
+          var kerf = diameter + 2 * spark;
+          var radius = diameter / 2 + spark;
+          setText("kerf-mm", fmt(kerf, 3));
+          setText("kerf-in", fmt(kerf / MM_PER_IN, 4));
+          setText("radius-mm", fmt(radius, 3));
+          setText("radius-in", fmt(radius / MM_PER_IN, 4));
+        }
+        function density() {
+          var alloy = el("stock-alloy");
+          if (!alloy) return NaN;
+          return Number(alloy.options[alloy.selectedIndex].getAttribute("data-density"));
+        }
+        function setMass(prefix, grams) {
+          setText(prefix + "-g", fmt(grams, 1));
+          setText(prefix + "-kg", fmt(grams / 1000, 3));
+          setText(prefix + "-lb", fmt(grams / LB, 3));
+        }
+        function updateStock() {
+          var d = density();
+          var rect = (num("rect-length") * num("rect-width") * num("rect-thickness") * d) / 1000;
+          var radius = num("round-diameter") / 2;
+          var round = (Math.PI * radius * radius * num("round-length") * d) / 1000;
+          if (isFinite(rect) && rect >= 0) setMass("rect", rect);
+          if (isFinite(round) && round >= 0) setMass("round", round);
+        }
+        var convertLock = false;
+        function bindConvert() {
+          var mm = el("convert-mm");
+          var inch = el("convert-in");
+          if (!mm || !inch) return;
+          mm.addEventListener("input", function () {
+            if (convertLock) return;
+            convertLock = true;
+            var value = Number(mm.value);
+            inch.value = isFinite(value) ? String(value / MM_PER_IN) : "";
+            convertLock = false;
+          });
+          inch.addEventListener("input", function () {
+            if (convertLock) return;
+            convertLock = true;
+            var value = Number(inch.value);
+            mm.value = isFinite(value) ? String(value * MM_PER_IN) : "";
+            convertLock = false;
+          });
+        }
+        function bind(id, eventName, handler) {
+          var node = el(id);
+          if (node) node.addEventListener(eventName, handler);
+        }
+        bind("wire-diameter", "change", updateKerf);
+        bind("spark-gap", "change", updateKerf);
+        ["stock-alloy", "rect-length", "rect-width", "rect-thickness", "round-length", "round-diameter"].forEach(function (id) {
+          bind(id, "input", updateStock);
+          bind(id, "change", updateStock);
+        });
+        bindConvert();
+      })();
+    </script>
   </body>
 </html>

@@ -1,0 +1,173 @@
+{
+  "_documentation": {
+    "purpose": "Single source of truth for the bilingual Morning Pitstop (Veille / Brief). Weekday-morning PRs should update only this file.",
+    "edition": "Bump editionNumber and set editionDate to the ISO date of the new edition (YYYY-MM-DD).",
+    "items": "Replace or prepend curated items. Each item needs id, category (wire | flexures | photonics | quantum), source, date (ISO), url, title (original published title), and a two-sentence shop-floor takeaway in fr and en. Do not paste article bodies. Do not invent sources, dates, URLs, or experimental numbers.",
+    "categories": "Filter pills read category ids. Keep labels.fr and labels.en in sync.",
+    "guides": "Evergreen technical guides. Keep three concise bilingual guides unless the shop publishes a replacement.",
+    "tools": "UI copy and reference data for the two bench tools. Formulas live in the page script: kerf = wireDiameter + 2 * sparkGapPerSide; minInternalRadius = wireDiameter / 2 + sparkGapPerSide. Mass uses densityGPerCm3 and millimetre inputs.",
+    "constraints": "EDM-TECH wire EDM uses standard 0.25 mm (0.010 in) wire only. 0.20 mm and 0.15 mm wire options are industry references, not shop capabilities. Tools are estimates only."
+  },
+  "editionNumber": 1,
+  "editionDate": "2026-12-28",
+  "categories": [
+    { "id": "all", "labels": { "fr": "Tous", "en": "All" } },
+    { "id": "wire", "labels": { "fr": "Électroérosion à fil", "en": "Wire EDM" } },
+    { "id": "flexures", "labels": { "fr": "Flexures et robotique", "en": "Flexures & Robotics" } },
+    { "id": "photonics", "labels": { "fr": "Photonique", "en": "Photonics" } },
+    { "id": "quantum", "labels": { "fr": "Quantique", "en": "Quantum" } }
+  ],
+  "items": [
+    {
+      "id": "cavitymold-wire-edm-2026-12-23",
+      "category": "wire",
+      "source": "CavityMold",
+      "date": "2026-12-23",
+      "dateLabel": { "fr": "23 décembre 2026", "en": "23 December 2026" },
+      "url": "https://www.cavitymold.com/when-to-specify-wire-edm-cnc-machined-parts/",
+      "title": "When Should a CNC Part Be Wire EDM Cut? Corners, Tolerances, Finish, and Drawing Callouts",
+      "categoryLabel": { "fr": "Électroérosion à fil et usinage", "en": "Wire EDM & Machining" },
+      "takeaway": {
+        "fr": "Passez du fraisage CNC à l’électroérosion à fil lorsque le dessin exige des coins internes sous environ 0,15 mm avec un fil de 0,25 mm, un acier déjà trempé au-delà de 50 HRC, ou des parois minces qui fléchiraient sous l’effort de coupe. Les passes de finition, et non la seule passe d’ébauche, contrôlent l’état de surface et l’épaisseur de la couche recoulée.",
+        "en": "Move from CNC milling to wire EDM when the drawing needs internal corners under about 0.15 mm with 0.25 mm wire, steel already hardened above 50 HRC, or thin walls that would deflect under cutting force. Skim passes, not the roughing pass alone, control surface finish and recast-layer thickness."
+      }
+    },
+    {
+      "id": "mdpi-flexure-stage-2026-12-22",
+      "category": "flexures",
+      "source": "MDPI Actuators",
+      "date": "2026-12-22",
+      "dateLabel": { "fr": "22 décembre 2026", "en": "22 December 2026" },
+      "url": "https://www.mdpi.com/2076-0825/16/1/6",
+      "title": "Software-Assisted Forward Design and Experimental Validation of a Two-Degree-of-Freedom Piezoelectric Nanopositioning Stage",
+      "categoryLabel": { "fr": "Flexures et robotique", "en": "Flexures & Robotics" },
+      "takeaway": {
+        "fr": "Le prototype monolithique à flexures en L a mesuré environ 2,5–3,0 N/µm de rigidité, une résonance près de 1525 Hz et environ 15–16 µm de course; les poutres minces ont été formées par électroérosion à fil après fraisage. Sur un mécanisme compliant, l’exactitude géométrique de ces toiles découpées au fil fixe directement la rigidité réelle.",
+        "en": "The monolithic L-shaped flexure prototype measured about 2.5–3.0 N/µm stiffness, resonance near 1525 Hz and about 15–16 µm travel; the thin beams were formed by wire EDM after milling. On a compliant mechanism, the geometric accuracy of those wire-cut webs directly sets the real-world stiffness."
+      }
+    },
+    {
+      "id": "ustech-photonic-alignment",
+      "category": "photonics",
+      "source": "US Tech Online",
+      "date": "2018-10-01",
+      "dateLabel": { "fr": "octobre 2018", "en": "October 2018" },
+      "url": "https://www.us-tech.com/RelId/2041129/pagenum/21/ISvars/default/Automating_Photonic_Alignment_Addresses_Silicon_Photonics_Production_Bottleneck.htm",
+      "title": "Automating Photonic Alignment Addresses Silicon Photonics Production Bottleneck",
+      "categoryLabel": { "fr": "Photonique et alignement", "en": "Photonics & Alignment" },
+      "takeaway": {
+        "fr": "Le nanopositionnement en boucle fermée et la recherche de gradient multicanal rapide ramènent l’alignement en photonique sur silicium à 250–400 ms. Autour d’un montage photonique à l’échelle du micron, les supports optiques, logements et gabarits d’essai doivent rester rigides et répétables.",
+        "en": "Closed-loop nanopositioning and fast multichannel gradient search cut silicon-photonics alignment to 250–400 ms. Around a micron-scale photonic setup, optical mounts, housings and test fixtures still have to stay stiff and repeatable."
+      }
+    },
+    {
+      "id": "eweek-quobly-qsoi-2026-12-28",
+      "category": "quantum",
+      "source": "eWeek",
+      "date": "2026-12-28",
+      "dateLabel": { "fr": "28 décembre 2026", "en": "28 December 2026" },
+      "url": "https://www.eweek.com/news/quobly-stmicroelectronics-qsoi-28nm-qubits-emea/",
+      "title": "ST and Quobly Put Qubits and Control Circuits on One 28nm Platform",
+      "categoryLabel": { "fr": "Matériel quantique", "en": "Quantum Hardware" },
+      "takeaway": {
+        "fr": "Intégrer les qubits de spin au silicium et l’électronique cryogénique de commande et de lecture sur un procédé 28 nm FD-SOI réduit la charge thermique du câblage en cuivre. Les bancs d’essai dépendent encore de supports, écrans et gabarits cryogéniques précis, à faible budget thermique.",
+        "en": "Co-integrating silicon spin qubits and cryogenic control and readout electronics on 28 nm FD-SOI reduces copper-wiring heat loads. Test setups still rely on precise, low-thermal-budget cryogenic mounts, shields and fixtures."
+      }
+    }
+  ],
+  "guides": [
+    {
+      "id": "wire-edm-radius-kerf",
+      "title": {
+        "fr": "Rayon intérieur minimal et saignée en électroérosion à fil (fil standard 0,25 mm)",
+        "en": "Wire EDM minimum internal radius and overcut (0.25 mm standard wire)"
+      },
+      "body": {
+        "fr": [
+          "Le fil standard EDM-TECH mesure 0,25 mm (0,010 po), donc son rayon est 0,125 mm. Le rayon intérieur pratique d’un coin est ce rayon plus l’écart d’étincelle d’un côté, soit environ 0,15 mm selon l’écart réel. La saignée est plus large que le fil: diamètre du fil plus deux fois l’écart d’étincelle.",
+          "Spécifier un coin plus serré que la fonction ne l’exige allonge le temps de coupe et augmente le risque, surtout si le dessin force un fil plus fin que le fil standard de 0,25 mm utilisé à l’atelier. Une passe d’ébauche laisse une surface plus rugueuse et une couche recoulée; les passes de finition améliorent l’état de surface et amincissent cette couche. Indiquez le rayon maximal admissible, pas un coin parfaitement vif."
+        ],
+        "en": [
+          "EDM-TECH standard wire is 0.25 mm (0.010 in), so the wire radius is 0.125 mm. The practical inside corner radius is that radius plus the spark gap on one side, about 0.15 mm depending on the actual gap. Kerf is wider than the wire: wire diameter plus twice the spark gap.",
+          "Calling out a tighter corner than the function needs adds cycle time and risk, especially if the drawing forces a finer wire than the shop’s standard 0.25 mm wire. A roughing pass leaves a rougher surface and a recast layer; skim passes improve finish and thin that layer. Specify the maximum allowable radius, not a perfectly sharp internal corner."
+        ]
+      }
+    },
+    {
+      "id": "17-4-vs-15-5",
+      "title": {
+        "fr": "Acier inoxydable 17-4 PH ou 15-5 PH pour les mécanismes de précision",
+        "en": "17-4 PH vs. 15-5 PH stainless steel for precision mechanisms"
+      },
+      "body": {
+        "fr": [
+          "Les deux nuances sont des inoxydables à durcissement par précipitation. Le parcours habituel pour une géométrie critique consiste à préparer la pièce, appliquer le traitement thermique spécifié, puis découper au fil les profils fonctionnels afin que la distorsion du traitement ne déplace pas la géométrie finie.",
+          "Le 15-5 PH, souvent refondu sous vide, présente une microstructure plus propre et moins de ferrite delta, ce qui améliore la ténacité transversale des toiles minces de flexure et de la quincaillerie chargée en travers du grain. Le 17-4 PH reste courant pour les pièces de précision générales. Indiquez la nuance et l’état de traitement sur le dessin; EDM-TECH ne certifie pas les propriétés du matériau."
+        ],
+        "en": [
+          "Both grades are precipitation-hardening stainless steels. The usual route for critical geometry is to prepare the blank, apply the specified heat treatment, then wire-cut the functional profiles so heat-treat distortion does not move the finished geometry.",
+          "15-5 PH, often vacuum-remelted, has a cleaner microstructure and less delta ferrite, which improves transverse toughness in thin flexure webs and hardware loaded across the grain. 17-4 PH remains common for general precision parts. State the grade and heat-treat condition on the drawing; EDM-TECH does not certify material properties."
+        ]
+      }
+    },
+    {
+      "id": "rfq-drawing",
+      "title": {
+        "fr": "Préparer un dessin prêt pour la fabrication et une demande de prix rapide",
+        "en": "Preparing a manufacturing-ready drawing for a fast RFQ"
+      },
+      "body": {
+        "fr": [
+          "Joignez le fichier STEP et le PDF coté. Séparez les tolérances fonctionnelles critiques des notes générales, et indiquez la nuance, l’état de traitement thermique, la quantité et la date de livraison visée.",
+          "Signalez dès le départ le besoin d’une entente de confidentialité, les faces où l’état de surface compte, et tout rayon intérieur maximal. Un dossier complet permet d’examiner la géométrie et le procédé sans allers-retours inutiles."
+        ],
+        "en": [
+          "Send the STEP file together with the dimensioned PDF. Separate functional critical tolerances from general notes, and state the material grade, heat-treat condition, quantity and target delivery date.",
+          "Flag NDA needs, faces where surface finish matters, and any maximum internal radius at the start. A complete package lets the shop review geometry and process without unnecessary back-and-forth."
+        ]
+      }
+    }
+  ],
+  "tools": {
+    "wireOptions": [
+      {
+        "id": "0.25",
+        "diameterMm": 0.25,
+        "shopStandard": true,
+        "labels": {
+          "fr": "0,25 mm / 0,010 po (standard)",
+          "en": "0.25 mm / 0.010 in (standard)"
+        }
+      },
+      {
+        "id": "0.20",
+        "diameterMm": 0.2,
+        "shopStandard": false,
+        "labels": {
+          "fr": "0,20 mm — référence seulement",
+          "en": "0.20 mm — reference only"
+        }
+      },
+      {
+        "id": "0.15",
+        "diameterMm": 0.15,
+        "shopStandard": false,
+        "labels": {
+          "fr": "0,15 mm — référence seulement",
+          "en": "0.15 mm — reference only"
+        }
+      }
+    ],
+    "sparkGapsMm": [0.02, 0.025, 0.03, 0.035],
+    "defaultWireId": "0.25",
+    "defaultSparkGapMm": 0.025,
+    "alloys": [
+      { "id": "17-4-15-5", "densityGPerCm3": 7.78, "labels": { "fr": "Inox 17-4 PH / 15-5 PH (7,78 g/cm³)", "en": "17-4 PH / 15-5 PH stainless (7.78 g/cm³)" } },
+      { "id": "304-316", "densityGPerCm3": 8.0, "labels": { "fr": "Inox 304 / 316 (8,00 g/cm³)", "en": "304/316 stainless (8.00 g/cm³)" } },
+      { "id": "6061-t6", "densityGPerCm3": 2.7, "labels": { "fr": "Aluminium 6061-T6 (2,70 g/cm³)", "en": "6061-T6 aluminum (2.70 g/cm³)" } },
+      { "id": "ti-6al-4v", "densityGPerCm3": 4.43, "labels": { "fr": "Titane Ti-6Al-4V (4,43 g/cm³)", "en": "Ti-6Al-4V titanium (4.43 g/cm³)" } },
+      { "id": "c110", "densityGPerCm3": 8.94, "labels": { "fr": "Cuivre C110 (8,94 g/cm³)", "en": "C110 copper (8.94 g/cm³)" } },
+      { "id": "d2-a2", "densityGPerCm3": 7.75, "labels": { "fr": "Acier à outils D2 / A2 (7,75 g/cm³)", "en": "D2/A2 tool steel (7.75 g/cm³)" } }
+    ]
+  }
+}

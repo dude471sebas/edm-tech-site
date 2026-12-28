@@ -1,16 +1,31 @@
 import React from "react";
+import Pitstop from "./Pitstop.jsx";
 
 const content = {
   fr: {
     skip: "Aller au contenu",
-    nav: [
+    navHome: [
       ["Accueil", "#home"],
+      ["Veille", "/fr/veille/"],
       ["Expertise", "#expertise"],
       ["Applications", "#applications"],
       ["Approche", "#approach"],
       ["Pourquoi", "#why"],
       ["Contact", "#contact"]
     ],
+    navPitstop: [
+      ["Accueil", "/fr/"],
+      ["Veille", "/fr/veille/"],
+      ["Expertise", "/fr/#expertise"],
+      ["Applications", "/fr/#applications"],
+      ["Approche", "/fr/#approach"],
+      ["Pourquoi", "/fr/#why"],
+      ["Contact", "/fr/#contact"]
+    ],
+    pitstopTeaserKicker: "VEILLE DU MATIN",
+    pitstopTeaserTitle: "Veille du matin",
+    pitstopTeaserText: "Lectures d’ingénierie, guides d’atelier et outils d’établi pour préparer une pièce avant la demande de prix.",
+    pitstopTeaserCta: "Ouvrir la veille",
     eyebrow: "SHERBROOKE · QUÉBEC",
     title: "L’usinage de précision pour vos défis techniques.",
     intro: "Électroérosion à fil, tournage CNC et perçage par électroérosion pour les prototypes, les pièces complexes et les petites séries.",
@@ -109,14 +124,28 @@ const content = {
   },
   en: {
     skip: "Skip to content",
-    nav: [
+    navHome: [
       ["Home", "#home"],
+      ["Brief", "/en/brief/"],
       ["Capabilities", "#expertise"],
       ["Applications", "#applications"],
       ["Approach", "#approach"],
       ["Why", "#why"],
       ["Contact", "#contact"]
     ],
+    navPitstop: [
+      ["Home", "/en/"],
+      ["Brief", "/en/brief/"],
+      ["Capabilities", "/en/#expertise"],
+      ["Applications", "/en/#applications"],
+      ["Approach", "/en/#approach"],
+      ["Why", "/en/#why"],
+      ["Contact", "/en/#contact"]
+    ],
+    pitstopTeaserKicker: "MORNING PITSTOP",
+    pitstopTeaserTitle: "Morning Pitstop",
+    pitstopTeaserText: "Engineering reads, shop-floor guides and bench tools to prepare a part before the RFQ.",
+    pitstopTeaserCta: "Open the brief",
     eyebrow: "SHERBROOKE · QUÉBEC",
     title: "Precision manufacturing for engineering challenges.",
     intro: "Wire EDM, CNC turning and EDM drilling for prototypes, complex components and small production runs.",
@@ -277,13 +306,14 @@ const styles = `
     color: var(--copper);
     margin-top: 4px;
   }
-  .nav { display: flex; align-items: center; gap: 18px; flex-wrap: nowrap; }
+  .nav { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; }
   .nav a {
     font-size: 13px;
     color: var(--text-2);
     white-space: nowrap;
     letter-spacing: 0.01em;
   }
+  .nav a[aria-current="page"] { color: var(--copper); }
   .nav a:hover { color: var(--copper); }
   .language { display: flex; border: 1px solid var(--divider); overflow: hidden; flex-shrink: 0; }
   .language a { padding: 10px 12px; color: var(--text); font-family: var(--font-mono); font-size: 12px; }
@@ -499,22 +529,194 @@ const styles = `
     .cards.five .card:nth-child(-n+3),
     .cards.five .card:nth-child(n+4) { grid-column: auto; }
   }
+  .pitstop-teaser {
+    padding: 28px 0;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--divider);
+  }
+  .pitstop-teaser-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .pitstop-teaser h2 { font-size: 24px; margin: 0 0 8px; }
+  .pitstop-teaser p { margin: 0; color: var(--text-2); line-height: 1.6; max-width: 640px; }
+  .edition-line {
+    margin: 18px 0 0;
+    font-family: var(--font-mono);
+    color: var(--titanium);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .pitstop-filter { margin-top: 28px; }
+  .filter-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--titanium);
+    margin: 0 0 12px;
+  }
+  .pitstop-filter input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .pitstop-filter label {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 8px 10px 0;
+    padding: 8px 12px;
+    border: 1px solid var(--divider);
+    color: var(--text-2);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .pitstop-filter input:focus-visible + label {
+    outline: 2px solid var(--copper);
+    outline-offset: 3px;
+  }
+  .pitstop-filter input:checked + label {
+    background: var(--copper);
+    border-color: var(--copper);
+    color: var(--bg);
+    font-weight: 700;
+  }
+  .pitstop-feed {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .pitstop-item h3 { font-size: 18px; line-height: 1.35; }
+  .item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--titanium);
+  }
+  .takeaway-label {
+    margin: 16px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--copper);
+  }
+  .source-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--copper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 700;
+  }
+  #cat-wire:checked ~ .pitstop-feed .pitstop-item:not([data-category="wire"]),
+  #cat-flexures:checked ~ .pitstop-feed .pitstop-item:not([data-category="flexures"]),
+  #cat-photonics:checked ~ .pitstop-feed .pitstop-item:not([data-category="photonics"]),
+  #cat-quantum:checked ~ .pitstop-feed .pitstop-item:not([data-category="quantum"]) {
+    display: none;
+  }
+  .guide-list { display: grid; gap: 18px; margin-top: 28px; }
+  .guide {
+    padding: 26px;
+    background: var(--bg);
+    border: 1px solid var(--divider);
+  }
+  .guide p { color: var(--text-2); line-height: 1.7; }
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 28px;
+  }
+  .tool-card label, .tool-card h4 {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .tool-card h4 { margin-bottom: 0; }
+  .tool-card select, .tool-card input {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--divider);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+  }
+  .converter-row, .dim-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .dim-row { grid-template-columns: repeat(3, 1fr); }
+  .tool-results {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+  }
+  .tool-results div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .tool-results dt { color: var(--text-2); min-width: 0; }
+  .tool-results dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    color: var(--copper);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .muted-note, .disclaimer {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+  .disclaimer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--divider);
+    color: var(--titanium);
+  }
   @media (max-width: 900px) {
     .header-inner { flex-wrap: wrap; padding: 16px 0; }
     .nav { order: 3; width: 100%; flex-wrap: wrap; gap: 8px 16px; }
     .nav a { padding: 8px 0; white-space: normal; }
     section { padding: 58px 0; scroll-margin-top: 168px; }
     .hero { padding: 72px 0; }
-    .cards, .cards.five, .support, .steps, .why-grid, .checklist { grid-template-columns: 1fr; }
+    .cards, .cards.five, .support, .steps, .why-grid, .checklist,
+    .pitstop-feed, .tool-grid, .converter-row, .dim-row { grid-template-columns: 1fr; }
     .cards.five .card:nth-child(-n+3),
     .cards.five .card:nth-child(n+4) { grid-column: auto; }
+    .pitstop-teaser-inner { flex-direction: column; align-items: flex-start; }
     .footer-inner { flex-direction: column; }
   }
 `;
 
-export default function App({ lang }) {
+function localePath(locale, page) {
+  if (page === "pitstop") return locale === "fr" ? "/fr/veille/" : "/en/brief/";
+  return "/" + locale + "/";
+}
+
+export default function App({ lang, page = "home" }) {
   const t = content[lang];
   const email = "info@edm-tech.ca";
+  const nav = page === "pitstop" ? t.navPitstop : t.navHome;
+  const homeHref = page === "pitstop" ? "/" + lang + "/" : "#home";
+  const pitstopHref = lang === "fr" ? "/fr/veille/" : "/en/brief/";
 
   return (
     <div className="site">
@@ -523,14 +725,18 @@ export default function App({ lang }) {
 
       <header className="header">
         <div className="container header-inner">
-          <a className="brand" href="#home">
+          <a className="brand" href={homeHref}>
             <strong>EDM-TECH</strong>
             <small>{t.brand}</small>
           </a>
 
           <nav className="nav" aria-label={lang === "fr" ? "Principale" : "Primary"}>
-            {t.nav.map(([label, href]) => (
-              <a key={href} href={href}>
+            {nav.map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                aria-current={page === "pitstop" && href === pitstopHref ? "page" : undefined}
+              >
                 {label}
               </a>
             ))}
@@ -541,7 +747,7 @@ export default function App({ lang }) {
               <a
                 key={locale}
                 className={lang === locale ? "active" : undefined}
-                href={`/${locale}/`}
+                href={localePath(locale, page)}
                 hrefLang={`${locale}-CA`}
                 lang={`${locale}-CA`}
                 aria-current={lang === locale ? "page" : undefined}
@@ -553,6 +759,7 @@ export default function App({ lang }) {
         </div>
       </header>
 
+      {page === "pitstop" ? <Pitstop lang={lang} /> : (
       <main id="main">
         <section className="hero" id="home">
           <div className="container hero-layout">
@@ -584,6 +791,17 @@ export default function App({ lang }) {
             </div>
           </div>
         </section>
+
+        <aside className="pitstop-teaser" id="pitstop-teaser">
+          <div className="container pitstop-teaser-inner">
+            <div>
+              <p className="section-kicker">{t.pitstopTeaserKicker}</p>
+              <h2>{t.pitstopTeaserTitle}</h2>
+              <p>{t.pitstopTeaserText}</p>
+            </div>
+            <a className="button primary" href={pitstopHref}>{t.pitstopTeaserCta}</a>
+          </div>
+        </aside>
 
         <section id="expertise">
           <div className="container">
@@ -698,6 +916,7 @@ export default function App({ lang }) {
           </div>
         </section>
       </main>
+      )}
 
       <footer>
         <div className="container footer-inner">
