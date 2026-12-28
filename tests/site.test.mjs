@@ -123,6 +123,10 @@ for (const [locale, expected] of Object.entries(locales)) {
     assert.ok(page.includes('href="mailto:info@edm-tech.ca?subject='));
     assert.ok(page.includes('data-copy-email="info@edm-tech.ca"'));
     assert.ok(page.includes('rel="canonical" href="https://www.edm-tech.ca/' + locale + '/"'));
+    assert.ok(page.includes(locale === 'fr' ? 'href="/fr/veille/"' : 'href="/en/brief/"'));
+    assert.ok(page.includes(locale === 'fr' ? 'Ouvrir la veille' : 'Open the brief'));
+    assert.ok(page.includes(locale === 'fr' ? 'Veille du matin' : 'Morning Pitstop'));
+    assert.ok(page.includes('id="pitstop-teaser"'));
     for (const alternate of ['fr', 'en']) {
       assert.ok(page.includes('hreflang="' + alternate + '-CA"'));
       assert.ok(page.includes('href="/' + alternate + '/"'));
@@ -151,5 +155,122 @@ test('root, sitemap and robots remain crawlable', async () => {
   assert.ok(root.includes('rel="canonical" href="https://www.edm-tech.ca/fr/"'));
   assert.ok(sitemap.includes('https://www.edm-tech.ca/fr/'));
   assert.ok(sitemap.includes('https://www.edm-tech.ca/en/'));
+  assert.ok(sitemap.includes('https://www.edm-tech.ca/fr/veille/'));
+  assert.ok(sitemap.includes('https://www.edm-tech.ca/en/brief/'));
   assert.ok(robots.includes('Sitemap: https://www.edm-tech.ca/sitemap.xml'));
 });
+
+const pitstopLocales = {
+  fr: {
+    path: 'fr/veille',
+    canonical: 'https://www.edm-tech.ca/fr/veille/',
+    alternate: 'https://www.edm-tech.ca/en/brief/',
+    title: 'Veille du matin | EDM-TECH Sherbrooke',
+    nav: 'Veille',
+    filters: ['Tous', 'Électroérosion à fil', 'Flexures et robotique', 'Photonique', 'Quantique'],
+    guides: [
+      'Rayon intérieur minimal et saignée en électroérosion à fil (fil standard 0,25 mm)',
+      'Acier inoxydable 17-4 PH ou 15-5 PH pour les mécanismes de précision',
+      'Préparer un dessin prêt pour la fabrication et une demande de prix rapide'
+    ],
+    tools: [
+      'Rayon de coin et saignée en électroérosion à fil',
+      'Conversion métrique / impérial et masse de barre',
+      'Estimations seulement. Ces outils ne promettent aucune tolérance réalisable, aucun prix et aucune acceptation de fabrication.',
+      '0,25 mm / 0,010 po (standard)',
+      'référence seulement'
+    ],
+    takeaway: 'À retenir en atelier'
+  },
+  en: {
+    path: 'en/brief',
+    canonical: 'https://www.edm-tech.ca/en/brief/',
+    alternate: 'https://www.edm-tech.ca/fr/veille/',
+    title: 'Morning Pitstop | EDM-TECH Sherbrooke',
+    nav: 'Brief',
+    filters: ['All', 'Wire EDM', 'Flexures &amp; Robotics', 'Photonics', 'Quantum'],
+    guides: [
+      'Wire EDM minimum internal radius and overcut (0.25 mm standard wire)',
+      '17-4 PH vs. 15-5 PH stainless steel for precision mechanisms',
+      'Preparing a manufacturing-ready drawing for a fast RFQ'
+    ],
+    tools: [
+      'Wire EDM corner radius and kerf',
+      'Metric / imperial conversion and stock weight',
+      'Estimates only. These tools never promise achievable tolerances, pricing, or manufacturing acceptance.',
+      '0.25 mm / 0.010 in (standard)',
+      'reference only'
+    ],
+    takeaway: 'Shop-floor takeaway'
+  }
+};
+
+const pitstopSources = [
+  'https://www.cavitymold.com/when-to-specify-wire-edm-cnc-machined-parts/',
+  'https://www.mdpi.com/2076-0825/16/1/6',
+  'https://www.us-tech.com/RelId/2041129/pagenum/21/ISvars/default/Automating_Photonic_Alignment_Addresses_Silicon_Photonics_Production_Bottleneck.htm',
+  'https://www.eweek.com/news/quobly-stmicroelectronics-qsoi-28nm-qubits-emea/'
+];
+
+const pitstopTitles = [
+  'When Should a CNC Part Be Wire EDM Cut? Corners, Tolerances, Finish, and Drawing Callouts',
+  'Software-Assisted Forward Design and Experimental Validation of a Two-Degree-of-Freedom Piezoelectric Nanopositioning Stage',
+  'Automating Photonic Alignment Addresses Silicon Photonics Production Bottleneck',
+  'ST and Quobly Put Qubits and Control Circuits on One 28nm Platform'
+];
+
+const pitstopBanned = [
+  /\bISO\b/i,
+  /AS9100/i,
+  /United Machining/i,
+  /sinker/i,
+  /enfon[cç]age/i,
+  /fonts\.googleapis/i,
+  /googletagmanager/i,
+  /google-analytics/i
+];
+
+for (const [locale, expected] of Object.entries(pitstopLocales)) {
+  test(locale + ' publishes the bilingual Morning Pitstop page', async () => {
+    const page = await readFile('dist/' + expected.path + '/index.html', 'utf8');
+    assert.ok(page.includes('lang="' + locale + '-CA"'));
+    assert.ok(page.includes('<title>' + expected.title + '</title>'));
+    assert.ok(page.includes('rel="canonical" href="' + expected.canonical + '"'));
+    assert.ok(page.includes('hreflang="fr-CA" href="https://www.edm-tech.ca/fr/veille/"'));
+    assert.ok(page.includes('hreflang="en-CA" href="https://www.edm-tech.ca/en/brief/"'));
+    assert.ok(page.includes('href="' + (locale === 'fr' ? '/en/brief/' : '/fr/veille/') + '"'));
+    assert.ok(page.includes('>' + expected.nav + '<'));
+    assert.ok(page.includes('editionDate') === false);
+    assert.ok(page.includes('2026-12-28'));
+    for (const filter of expected.filters) {
+      assert.ok(page.includes(filter), locale + ' missing filter ' + filter);
+    }
+    for (const title of pitstopTitles) {
+      assert.ok(page.includes(title), locale + ' missing title ' + title);
+    }
+    for (const url of pitstopSources) {
+      assert.ok(page.includes('href="' + url + '"'), locale + ' missing source ' + url);
+    }
+    assert.equal((page.match(/target="_blank"/g) || []).length, 4);
+    assert.equal((page.match(/rel="noopener noreferrer"/g) || []).length, 4);
+    assert.equal((page.match(/class="card pitstop-item"/g) || []).length, 4);
+    assert.ok(page.includes(expected.takeaway));
+    for (const guide of expected.guides) {
+      assert.ok(page.includes(guide), locale + ' missing guide ' + guide);
+    }
+    for (const snippet of expected.tools) {
+      assert.ok(page.includes(snippet), locale + ' missing tool copy ' + snippet);
+    }
+    assert.ok(page.includes('id="kerf-tool"'));
+    assert.ok(page.includes('id="stock-tool"'));
+    assert.ok(page.includes('7,78') || page.includes('7.78'));
+    for (const color of palette) {
+      assert.ok(page.includes(color), 'missing palette color ' + color);
+    }
+    for (const pattern of pitstopBanned) {
+      assert.equal(pattern.test(page), false, locale + ' pitstop contains banned pattern ' + pattern);
+    }
+    assert.equal(page.includes('fonts.gstatic'), false);
+    assert.match(page, /"Segoe UI"/);
+  });
+}
