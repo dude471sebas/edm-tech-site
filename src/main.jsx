@@ -4,7 +4,7 @@ import App from './App';
 
 const path = window.location.pathname;
 const lang = path.startsWith("/en") ? "en" : "fr";
-const page = path.includes("/veille") || path.includes("/brief") ? "pitstop" : "home";
+const page = path.includes("/revue") || path.includes("/brief") ? "pitstop" : "home";
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

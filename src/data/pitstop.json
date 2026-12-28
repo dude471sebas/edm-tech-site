@@ -1,6 +1,6 @@
 {
   "_documentation": {
-    "purpose": "Single source of truth for the bilingual Morning Pitstop (Veille / Brief). Weekday-morning PRs should update only this file.",
+    "purpose": "Single source of truth for the bilingual Morning Pitstop (Revue / Brief). Weekday-morning PRs should update only this file.",
     "edition": "Bump editionNumber and set editionDate to the ISO date of the new edition (YYYY-MM-DD).",
     "items": "Replace or prepend curated items. Each item needs id, category (wire | flexures | photonics | quantum), source, date (ISO), url, title (original published title), and a two-sentence shop-floor takeaway in fr and en. Do not paste article bodies. Do not invent sources, dates, URLs, or experimental numbers.",
     "categories": "Filter pills read category ids. Keep labels.fr and labels.en in sync.",
