@@ -67,3 +67,9 @@ Passing build and regression tests, mobile/desktop review, both languages, image
 - Protected [preview dpl_E4SD6tuYMhWZrLugy41q6umAo52R](https://vercel.com/sebastien-ouellets-projects/edm-tech-site_2/E4SD6tuYMhWZrLugy41q6umAo52R): /fr/, /en/ and /sitemap.xml returned HTTP 200. Both localized HTML responses matched the local build byte for byte. Reviewed French and English screenshots from that build at 390 and 1440 px.
 - Inquiry link and recipient verified. Actual receipt in the business inbox and source confirmation for the existing sensor image remain open.
 - A separate December 9 release run could not be scheduled because all five automation slots are occupied. The hourly QA automation retains its read-only remit. Resume this Work session for launch after the outstanding confirmations.
+
+## 2026-12-28 — Owner clearances and Phase 1 upgrades
+- The owner confirmed that the custom-engineered pressure and humidity sensor hero (`/images/custom-sensor-640.webp` and `/images/custom-sensor-1200.webp`) is authentic EDM-TECH work and cleared for publication. The image remains central to the hero.
+- The owner confirmed that `info@edm-tech.ca` is active and receives incoming mail.
+- Phase 1 of the bilingual site is implemented in `fr-CA` and `en-CA`: brand palette and local technical sans/monospace stack, sharper capability copy with supporting grinding and engineering services, P1 industry application areas, the six-step engineering approach, Why EDM-TECH, and a structured RFQ/contact section with a localized mailto action and an accessible copy-email control.
+- Header navigation now includes the new section anchors and the FR/EN switcher. Regression tests and the Chromium matrix cover the new sections, palette tokens and horizontal overflow at 320, 390, 768, 1024 and 1440 px in both languages.
