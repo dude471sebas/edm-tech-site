@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,5 +8,44 @@
   <body>
     <div id="root"></div>
     <script type="module" src="./src/main.jsx"></script>
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        function setStatus(button, ok) {
+          var status = document.getElementById("copy-status");
+          if (!status) return;
+          status.textContent = ok
+            ? button.getAttribute("data-copied")
+            : button.getAttribute("data-copy-failed");
+        }
+        function fallbackCopy(email) {
+          var area = document.createElement("textarea");
+          area.value = email;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.left = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+          document.body.removeChild(area);
+          return ok;
+        }
+        document.addEventListener("click", function (event) {
+          var button = event.target.closest("[data-copy-email]");
+          if (!button) return;
+          var email = button.getAttribute("data-copy-email");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              setStatus(button, true);
+            }).catch(function () {
+              setStatus(button, fallbackCopy(email));
+            });
+          } else {
+            setStatus(button, fallbackCopy(email));
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
