@@ -264,7 +264,9 @@ for (const [locale, expected] of Object.entries(pitstopLocales)) {
       assert.equal(page.includes('/fr/veille'), false);
     }
     assert.ok(page.includes('editionDate') === false);
-    assert.ok(page.includes('2026-12-28'));
+    const pitstop = JSON.parse(await readFile('src/data/pitstop.json', 'utf8'));
+    assert.match(pitstop.editionDate, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(page.includes(pitstop.editionDate));
     for (const filter of expected.filters) {
       assert.ok(page.includes(filter), locale + ' missing filter ' + filter);
     }
