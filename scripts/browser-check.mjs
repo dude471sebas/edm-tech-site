@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 
 const origin = 'http://127.0.0.1:4173';
+const pitstop = JSON.parse(await readFile('src/data/pitstop.json', 'utf8'));
+const pitstopItemCount = pitstop.items.length;
+assert.ok(pitstopItemCount >= 1);
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {stdio:'inherit'});
 let browser;
 
@@ -94,7 +97,7 @@ try {
       const pitstopHref = lang === 'fr' ? '/fr/revue/' : '/en/brief/';
       await page.locator('#pitstop-teaser a.button').click();
       await page.waitForURL('**' + pitstopHref);
-      assert.equal(await page.locator('.pitstop-item').count(), 4);
+      assert.equal(await page.locator('.pitstop-item').count(), pitstopItemCount);
       await page.goto(origin + '/' + lang + '/');
       const other = lang === 'fr' ? 'en' : 'fr';
       await page.locator('.language a[href="/' + other + '/"]').click();
@@ -117,7 +120,7 @@ try {
       assert.equal(response.status(), 200);
       await page.screenshot({ path: 'browser-screenshots/pitstop-' + lang + '-' + width + '.png', fullPage: true });
       assert.equal(await page.locator('html').getAttribute('lang'), lang + '-CA');
-      assert.equal(await page.locator('.pitstop-item').count(), 4);
+      assert.equal(await page.locator('.pitstop-item').count(), pitstopItemCount);
       assert.equal(await page.locator('.guide').count(), 3);
       assert.equal(await page.locator('#kerf-tool').count(), 1);
       assert.equal(await page.locator('#stock-tool').count(), 1);
@@ -132,7 +135,7 @@ try {
       assert.equal(await page.locator('.pitstop-item:visible').getAttribute('data-category'), 'wire');
       const allLabel = lang === 'fr' ? 'Tous' : 'All';
       await page.locator('.pitstop-filter label', { hasText: allLabel }).click();
-      assert.equal(await page.locator('.pitstop-item:visible').count(), 4);
+      assert.equal(await page.locator('.pitstop-item:visible').count(), pitstopItemCount);
 
       const defaultKerf = await page.locator('#kerf-mm').textContent();
       await page.locator('#spark-gap').selectOption('0.035');
@@ -164,7 +167,7 @@ try {
   const noJsResponse = await noJsPage.goto(origin + '/fr/revue/');
   assert.equal(noJsResponse.status(), 200);
   assert.equal(await noJsPage.locator('h1').textContent(), 'Revue technique');
-  assert.equal(await noJsPage.locator('.pitstop-item').count(), 4);
+  assert.equal(await noJsPage.locator('.pitstop-item').count(), pitstopItemCount);
   assert.equal(await noJsPage.locator('.guide').count(), 3);
   await noJsPage.locator('.pitstop-filter label[for="cat-quantum"]').click();
   assert.equal(await noJsPage.locator('.pitstop-item:visible').count(), 1);

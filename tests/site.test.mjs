@@ -276,9 +276,11 @@ for (const [locale, expected] of Object.entries(pitstopLocales)) {
     for (const url of pitstopSources) {
       assert.ok(page.includes('href="' + url + '"'), locale + ' missing source ' + url);
     }
-    assert.equal((page.match(/target="_blank"/g) || []).length, 4);
-    assert.equal((page.match(/rel="noopener noreferrer"/g) || []).length, 4);
-    assert.equal((page.match(/class="card pitstop-item"/g) || []).length, 4);
+    const pitstopItemCount = pitstop.items.length;
+    assert.ok(pitstopItemCount >= 1);
+    assert.equal((page.match(/target="_blank"/g) || []).length, pitstopItemCount);
+    assert.equal((page.match(/rel="noopener noreferrer"/g) || []).length, pitstopItemCount);
+    assert.equal((page.match(/class="card pitstop-item"/g) || []).length, pitstopItemCount);
     assert.ok(page.includes(expected.takeaway));
     for (const guide of expected.guides) {
       assert.ok(page.includes(guide), locale + ' missing guide ' + guide);
