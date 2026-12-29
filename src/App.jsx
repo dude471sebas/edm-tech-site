@@ -67,7 +67,7 @@ const content = {
       },
       {
         name: "Services d’ingénierie",
-        description: "DFM, optimisation de conception propre à l’électroérosion, aide au choix des matériaux, développement de prototypes, conception de montages, résolution de problèmes mécaniques et optimisation des coûts par modification de la géométrie."
+        description: "Conception pour la fabrication (DFM), optimisation de conception propre à l’électroérosion, aide au choix des matériaux, développement de prototypes, conception de montages, résolution de problèmes mécaniques et optimisation des coûts par modification de la géométrie."
       }
     ],
     applications: "Industries et applications",
@@ -190,7 +190,7 @@ const content = {
       },
       {
         name: "Engineering services",
-        description: "DFM, EDM-specific design optimization, material selection assistance, prototype development, fixture design, mechanical problem-solving, and cost optimization through geometry changes."
+        description: "Design for manufacturing (DFM), EDM-specific design optimization, material selection assistance, prototype development, fixture design, mechanical problem-solving, and cost optimization through geometry changes."
       }
     ],
     applications: "Industries & applications",
