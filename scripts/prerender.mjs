@@ -36,6 +36,22 @@ const pages = {
       fr: '/fr/revue/',
       en: '/en/brief/'
     }
+  },
+  archive: {
+    fr: {
+      title: 'Archives | Revue technique | EDM-TECH Sherbrooke',
+      description: 'Archives de la revue technique EDM-TECH: lectures d’ingénierie plus anciennes, groupées par édition.',
+      canonical: '/fr/revue/archive/',
+      fr: '/fr/revue/archive/',
+      en: '/en/brief/archive/'
+    },
+    en: {
+      title: 'Archive | Morning Pitstop | EDM-TECH Sherbrooke',
+      description: 'EDM-TECH Morning Pitstop archive: older engineering reads, grouped by edition.',
+      canonical: '/en/brief/archive/',
+      fr: '/fr/revue/archive/',
+      en: '/en/brief/archive/'
+    }
   }
 };
 
@@ -44,7 +60,9 @@ const routes = [
   { path: 'fr', lang: 'fr', page: 'home' },
   { path: 'en', lang: 'en', page: 'home' },
   { path: 'fr/revue', lang: 'fr', page: 'pitstop' },
-  { path: 'en/brief', lang: 'en', page: 'pitstop' }
+  { path: 'en/brief', lang: 'en', page: 'pitstop' },
+  { path: 'fr/revue/archive', lang: 'fr', page: 'archive' },
+  { path: 'en/brief/archive', lang: 'en', page: 'archive' }
 ];
 
 const vite = await createServer({

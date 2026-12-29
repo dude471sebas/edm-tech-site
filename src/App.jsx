@@ -620,7 +620,20 @@ const styles = `
   #cat-wire:checked ~ .pitstop-feed .pitstop-item:not([data-category="wire"]),
   #cat-flexures:checked ~ .pitstop-feed .pitstop-item:not([data-category="flexures"]),
   #cat-photonics:checked ~ .pitstop-feed .pitstop-item:not([data-category="photonics"]),
-  #cat-quantum:checked ~ .pitstop-feed .pitstop-item:not([data-category="quantum"]) {
+  #cat-quantum:checked ~ .pitstop-feed .pitstop-item:not([data-category="quantum"]),
+  .pitstop-filter:has(#cat-wire:checked) .archive-edition .pitstop-item:not([data-category="wire"]),
+  .pitstop-filter:has(#cat-flexures:checked) .archive-edition .pitstop-item:not([data-category="flexures"]),
+  .pitstop-filter:has(#cat-photonics:checked) .archive-edition .pitstop-item:not([data-category="photonics"]),
+  .pitstop-filter:has(#cat-quantum:checked) .archive-edition .pitstop-item:not([data-category="quantum"]) {
+    display: none;
+  }
+  .archive-nav { margin: 16px 0 0; }
+  .archive-edition { margin-top: 28px; }
+  .archive-edition h2 { font-size: 22px; margin: 0 0 8px; }
+  .pitstop-filter:has(#cat-wire:checked) .archive-edition:not(:has(.pitstop-item[data-category="wire"])),
+  .pitstop-filter:has(#cat-flexures:checked) .archive-edition:not(:has(.pitstop-item[data-category="flexures"])),
+  .pitstop-filter:has(#cat-photonics:checked) .archive-edition:not(:has(.pitstop-item[data-category="photonics"])),
+  .pitstop-filter:has(#cat-quantum:checked) .archive-edition:not(:has(.pitstop-item[data-category="quantum"])) {
     display: none;
   }
   .guide-list { display: grid; gap: 18px; margin-top: 28px; }
@@ -707,6 +720,7 @@ const styles = `
 `;
 
 function localePath(locale, page) {
+  if (page === "archive") return locale === "fr" ? "/fr/revue/archive/" : "/en/brief/archive/";
   if (page === "pitstop") return locale === "fr" ? "/fr/revue/" : "/en/brief/";
   return "/" + locale + "/";
 }
@@ -714,8 +728,9 @@ function localePath(locale, page) {
 export default function App({ lang, page = "home" }) {
   const t = content[lang];
   const email = "info@edm-tech.ca";
-  const nav = page === "pitstop" ? t.navPitstop : t.navHome;
-  const homeHref = page === "pitstop" ? "/" + lang + "/" : "#home";
+  const onPitstop = page === "pitstop" || page === "archive";
+  const nav = onPitstop ? t.navPitstop : t.navHome;
+  const homeHref = onPitstop ? "/" + lang + "/" : "#home";
   const pitstopHref = lang === "fr" ? "/fr/revue/" : "/en/brief/";
 
   return (
@@ -735,7 +750,7 @@ export default function App({ lang, page = "home" }) {
               <a
                 key={href}
                 href={href}
-                aria-current={page === "pitstop" && href === pitstopHref ? "page" : undefined}
+                aria-current={onPitstop && href === pitstopHref ? "page" : undefined}
               >
                 {label}
               </a>
@@ -759,7 +774,7 @@ export default function App({ lang, page = "home" }) {
         </div>
       </header>
 
-      {page === "pitstop" ? <Pitstop lang={lang} /> : (
+      {onPitstop ? <Pitstop lang={lang} page={page} /> : (
       <main id="main">
         <section className="hero" id="home">
           <div className="container hero-layout">

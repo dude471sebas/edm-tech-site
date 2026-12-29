@@ -161,6 +161,8 @@ test('root, sitemap and robots remain crawlable', async () => {
   assert.ok(sitemap.includes('https://www.edm-tech.ca/en/'));
   assert.ok(sitemap.includes('https://www.edm-tech.ca/fr/revue/'));
   assert.ok(sitemap.includes('https://www.edm-tech.ca/en/brief/'));
+  assert.ok(sitemap.includes('https://www.edm-tech.ca/fr/revue/archive/'));
+  assert.ok(sitemap.includes('https://www.edm-tech.ca/en/brief/archive/'));
   assert.equal(sitemap.includes('/fr/veille'), false);
   assert.ok(robots.includes('Sitemap: https://www.edm-tech.ca/sitemap.xml'));
 });
@@ -231,6 +233,34 @@ function htmlText(value) {
     .replaceAll("'", '&#x27;');
 }
 
+function pitstopItemEdition(item, pitstop) {
+  return {
+    editionNumber: item.editionNumber ?? pitstop.editionNumber,
+    editionDate: item.editionDate ?? pitstop.editionDate
+  };
+}
+
+function sortedPitstopItems(pitstop) {
+  return pitstop.items
+    .map((item, index) => ({ item, index, ...pitstopItemEdition(item, pitstop) }))
+    .sort((left, right) => {
+      if (left.editionDate !== right.editionDate) {
+        return left.editionDate < right.editionDate ? 1 : -1;
+      }
+      return left.index - right.index;
+    })
+    .map((entry) => entry.item);
+}
+
+function assertPitstopItem(page, item, locale) {
+  assert.ok(page.includes(htmlText(item.title)), locale + ' missing title ' + item.title);
+  assert.ok(page.includes('href="' + item.url + '"'), locale + ' missing source ' + item.url);
+  assert.ok(page.includes(htmlText(item.source)), locale + ' missing source name ' + item.source);
+  assert.ok(page.includes(htmlText(item.dateLabel[locale])), locale + ' missing date ' + item.dateLabel[locale]);
+  assert.ok(page.includes(htmlText(item.categoryLabel[locale])), locale + ' missing category ' + item.categoryLabel[locale]);
+  assert.ok(page.includes(htmlText(item.takeaway[locale])), locale + ' missing takeaway for ' + item.id);
+}
+
 const pitstopBanned = [
   /\bISO\b/i,
   /AS9100/i,
@@ -266,19 +296,23 @@ for (const [locale, expected] of Object.entries(pitstopLocales)) {
     for (const filter of expected.filters) {
       assert.ok(page.includes(filter), locale + ' missing filter ' + filter);
     }
-    const pitstopItemCount = pitstop.items.length;
-    assert.ok(pitstopItemCount >= 1);
-    for (const item of pitstop.items) {
-      assert.ok(page.includes(htmlText(item.title)), locale + ' missing title ' + item.title);
-      assert.ok(page.includes('href="' + item.url + '"'), locale + ' missing source ' + item.url);
-      assert.ok(page.includes(htmlText(item.source)), locale + ' missing source name ' + item.source);
-      assert.ok(page.includes(htmlText(item.dateLabel[locale])), locale + ' missing date ' + item.dateLabel[locale]);
-      assert.ok(page.includes(htmlText(item.categoryLabel[locale])), locale + ' missing category ' + item.categoryLabel[locale]);
-      assert.ok(page.includes(htmlText(item.takeaway[locale])), locale + ' missing takeaway for ' + item.id);
+    const sortedItems = sortedPitstopItems(pitstop);
+    const frontItems = sortedItems.slice(0, 10);
+    const archiveItems = sortedItems.slice(10);
+    assert.ok(pitstop.items.length >= 1);
+    assert.equal(frontItems.length, Math.min(10, pitstop.items.length));
+    assert.equal(archiveItems.length, Math.max(0, pitstop.items.length - 10));
+    assert.ok(page.includes('href="' + (locale === 'fr' ? '/fr/revue/archive/' : '/en/brief/archive/') + '"'));
+    assert.ok(page.includes('>' + (locale === 'fr' ? 'Archives' : 'Archive') + '<'));
+    for (const item of frontItems) {
+      assertPitstopItem(page, item, locale);
     }
-    assert.equal((page.match(/target="_blank"/g) || []).length, pitstopItemCount);
-    assert.equal((page.match(/rel="noopener noreferrer"/g) || []).length, pitstopItemCount);
-    assert.equal((page.match(/class="card pitstop-item"/g) || []).length, pitstopItemCount);
+    for (const item of archiveItems) {
+      assert.equal(page.includes(htmlText(item.title)), false, locale + ' main page still shows archived title ' + item.title);
+    }
+    assert.equal((page.match(/target="_blank"/g) || []).length, frontItems.length);
+    assert.equal((page.match(/rel="noopener noreferrer"/g) || []).length, frontItems.length);
+    assert.equal((page.match(/class="card pitstop-item"/g) || []).length, frontItems.length);
     assert.ok(page.includes(expected.takeaway));
     for (const guide of expected.guides) {
       assert.ok(page.includes(guide), locale + ' missing guide ' + guide);
@@ -294,6 +328,75 @@ for (const [locale, expected] of Object.entries(pitstopLocales)) {
     }
     for (const pattern of pitstopBanned) {
       assert.equal(pattern.test(page), false, locale + ' pitstop contains banned pattern ' + pattern);
+    }
+    assert.equal(page.includes('fonts.gstatic'), false);
+    assert.match(page, /"Segoe UI"/);
+  });
+}
+
+const archiveLocales = {
+  fr: {
+    path: 'fr/revue/archive',
+    canonical: 'https://www.edm-tech.ca/fr/revue/archive/',
+    title: 'Archives | Revue technique | EDM-TECH Sherbrooke',
+    heading: 'Archives',
+    empty: 'Aucun article archivé pour le moment.',
+    backHref: '/fr/revue/',
+    otherHref: '/en/brief/archive/',
+    archiveLink: 'Archives'
+  },
+  en: {
+    path: 'en/brief/archive',
+    canonical: 'https://www.edm-tech.ca/en/brief/archive/',
+    title: 'Archive | Morning Pitstop | EDM-TECH Sherbrooke',
+    heading: 'Archive',
+    empty: 'No archived articles yet.',
+    backHref: '/en/brief/',
+    otherHref: '/fr/revue/archive/',
+    archiveLink: 'Archive'
+  }
+};
+
+for (const [locale, expected] of Object.entries(archiveLocales)) {
+  test(locale + ' publishes the bilingual Morning Pitstop archive', async () => {
+    const page = await readFile('dist/' + expected.path + '/index.html', 'utf8');
+    const pitstop = JSON.parse(await readFile('src/data/pitstop.json', 'utf8'));
+    const sortedItems = sortedPitstopItems(pitstop);
+    const archiveItems = sortedItems.slice(10);
+    assert.ok(page.includes('lang="' + locale + '-CA"'));
+    assert.ok(page.includes('<title>' + expected.title + '</title>'));
+    assert.ok(page.includes('rel="canonical" href="' + expected.canonical + '"'));
+    assert.ok(page.includes('hreflang="fr-CA" href="https://www.edm-tech.ca/fr/revue/archive/"'));
+    assert.ok(page.includes('hreflang="en-CA" href="https://www.edm-tech.ca/en/brief/archive/"'));
+    assert.ok(page.includes('href="' + expected.otherHref + '"'));
+    assert.ok(page.includes('href="' + expected.backHref + '"'));
+    assert.ok(page.includes('<h1>' + expected.heading + '</h1>'));
+    if (locale === 'fr') {
+      assert.equal(page.includes('Veille'), false);
+      assert.equal(page.includes('/fr/veille'), false);
+    }
+    assert.equal(archiveItems.length, Math.max(0, pitstop.items.length - 10));
+    assert.equal((page.match(/class="card pitstop-item"/g) || []).length, archiveItems.length);
+    assert.equal((page.match(/target="_blank"/g) || []).length, archiveItems.length);
+    if (archiveItems.length === 0) {
+      assert.ok(page.includes(expected.empty));
+      assert.equal(page.includes('id="archive-empty"'), true);
+    } else {
+      assert.equal(page.includes(expected.empty), false);
+      for (const filter of pitstopLocales[locale].filters) {
+        assert.ok(page.includes(filter), locale + ' archive missing filter ' + filter);
+      }
+      for (const item of archiveItems) {
+        assertPitstopItem(page, item, locale);
+        const edition = pitstopItemEdition(item, pitstop);
+        assert.ok(page.includes((locale === 'fr' ? 'Édition #' : 'Edition #') + edition.editionNumber + ' · ' + edition.editionDate));
+      }
+    }
+    for (const color of palette) {
+      assert.ok(page.includes(color), 'missing palette color ' + color);
+    }
+    for (const pattern of pitstopBanned) {
+      assert.equal(pattern.test(page), false, locale + ' archive contains banned pattern ' + pattern);
     }
     assert.equal(page.includes('fonts.gstatic'), false);
     assert.match(page, /"Segoe UI"/);

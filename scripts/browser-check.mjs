@@ -5,13 +5,42 @@ import { chromium } from 'playwright';
 
 const origin = 'http://127.0.0.1:4173';
 const pitstop = JSON.parse(await readFile('src/data/pitstop.json', 'utf8'));
-const pitstopItemCount = pitstop.items.length;
-assert.ok(pitstopItemCount >= 1);
-const pitstopCountByCategory = Object.fromEntries(
-  pitstop.categories
-    .filter((category) => category.id !== 'all')
-    .map((category) => [category.id, pitstop.items.filter((item) => item.category === category.id).length])
-);
+assert.ok(pitstop.items.length >= 1);
+
+function pitstopItemEdition(item) {
+  return {
+    editionNumber: item.editionNumber ?? pitstop.editionNumber,
+    editionDate: item.editionDate ?? pitstop.editionDate
+  };
+}
+
+function sortedPitstopItems() {
+  return pitstop.items
+    .map((item, index) => ({ item, index, ...pitstopItemEdition(item) }))
+    .sort((left, right) => {
+      if (left.editionDate !== right.editionDate) {
+        return left.editionDate < right.editionDate ? 1 : -1;
+      }
+      return left.index - right.index;
+    })
+    .map((entry) => entry.item);
+}
+
+function countByCategory(items) {
+  return Object.fromEntries(
+    pitstop.categories
+      .filter((category) => category.id !== 'all')
+      .map((category) => [category.id, items.filter((item) => item.category === category.id).length])
+  );
+}
+
+const sortedItems = sortedPitstopItems();
+const frontItems = sortedItems.slice(0, 10);
+const archiveItems = sortedItems.slice(10);
+assert.equal(frontItems.length, Math.min(10, pitstop.items.length));
+assert.equal(archiveItems.length, Math.max(0, pitstop.items.length - 10));
+const frontCountByCategory = countByCategory(frontItems);
+const archiveCountByCategory = countByCategory(archiveItems);
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {stdio:'inherit'});
 let browser;
 
@@ -102,7 +131,7 @@ try {
       const pitstopHref = lang === 'fr' ? '/fr/revue/' : '/en/brief/';
       await page.locator('#pitstop-teaser a.button').click();
       await page.waitForURL('**' + pitstopHref);
-      assert.equal(await page.locator('.pitstop-item').count(), pitstopItemCount);
+      assert.equal(await page.locator('.pitstop-item').count(), frontItems.length);
       await page.goto(origin + '/' + lang + '/');
       const other = lang === 'fr' ? 'en' : 'fr';
       await page.locator('.language a[href="/' + other + '/"]').click();
@@ -125,7 +154,8 @@ try {
       assert.equal(response.status(), 200);
       await page.screenshot({ path: 'browser-screenshots/pitstop-' + lang + '-' + width + '.png', fullPage: true });
       assert.equal(await page.locator('html').getAttribute('lang'), lang + '-CA');
-      assert.equal(await page.locator('.pitstop-item').count(), pitstopItemCount);
+      assert.equal(await page.locator('.pitstop-item').count(), frontItems.length);
+      assert.equal(await page.locator('a[href="' + path + 'archive/"]').count(), 1);
       assert.equal(await page.locator('.guide').count(), 3);
       assert.equal(await page.locator('#kerf-tool').count(), 1);
       assert.equal(await page.locator('#stock-tool').count(), 1);
@@ -137,14 +167,14 @@ try {
       for (const category of pitstop.categories.filter((entry) => entry.id !== 'all')) {
         await page.locator('.pitstop-filter label', { hasText: category.labels[lang] }).click();
         const visibleItems = page.locator('.pitstop-item:visible');
-        assert.equal(await visibleItems.count(), pitstopCountByCategory[category.id]);
-        for (let i = 0; i < pitstopCountByCategory[category.id]; i++) {
+        assert.equal(await visibleItems.count(), frontCountByCategory[category.id]);
+        for (let i = 0; i < frontCountByCategory[category.id]; i++) {
           assert.equal(await visibleItems.nth(i).getAttribute('data-category'), category.id);
         }
       }
       const allLabel = pitstop.categories.find((category) => category.id === 'all').labels[lang];
       await page.locator('.pitstop-filter label', { hasText: allLabel }).click();
-      assert.equal(await page.locator('.pitstop-item:visible').count(), pitstopItemCount);
+      assert.equal(await page.locator('.pitstop-item:visible').count(), frontItems.length);
 
       const defaultKerf = await page.locator('#kerf-mm').textContent();
       await page.locator('#spark-gap').selectOption('0.035');
@@ -171,15 +201,60 @@ try {
     }
   }
 
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    for (const lang of ['fr', 'en']) {
+      const path = lang === 'fr' ? '/fr/revue/' : '/en/brief/';
+      const archivePath = path + 'archive/';
+      const context = await browser.newContext({ viewport: { width, height: 900 } });
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      const response = await page.goto(origin + archivePath);
+      assert.equal(response.status(), 200);
+      await page.screenshot({ path: 'browser-screenshots/archive-' + lang + '-' + width + '.png', fullPage: true });
+      assert.equal(await page.locator('html').getAttribute('lang'), lang + '-CA');
+      assert.equal(await page.locator('h1').textContent(), lang === 'fr' ? 'Archives' : 'Archive');
+      assert.equal(await page.locator('.pitstop-item').count(), archiveItems.length);
+      assert.equal(await page.locator('a[href="' + path + '"]').count() >= 1, true);
+      await assertNoOverflow(page, 'archive-' + lang, width);
+      await assertPalette(page, lang, width);
+      await assertDesktopNav(page, 'archive-' + lang, width);
+      if (archiveItems.length === 0) {
+        assert.equal(await page.locator('#archive-empty').count(), 1);
+        assert.equal(await page.locator('.pitstop-filter').count(), 0);
+      } else {
+        assert.equal(await page.locator('#archive-empty').count(), 0);
+        for (const category of pitstop.categories.filter((entry) => entry.id !== 'all')) {
+          await page.locator('.pitstop-filter label', { hasText: category.labels[lang] }).click();
+          const visibleItems = page.locator('.pitstop-item:visible');
+          assert.equal(await visibleItems.count(), archiveCountByCategory[category.id]);
+          for (let i = 0; i < archiveCountByCategory[category.id]; i++) {
+            assert.equal(await visibleItems.nth(i).getAttribute('data-category'), category.id);
+          }
+        }
+        const allLabel = pitstop.categories.find((category) => category.id === 'all').labels[lang];
+        await page.locator('.pitstop-filter label', { hasText: allLabel }).click();
+        assert.equal(await page.locator('.pitstop-item:visible').count(), archiveItems.length);
+      }
+      const otherPath = lang === 'fr' ? '/en/brief/archive/' : '/fr/revue/archive/';
+      await page.locator('.language a[href="' + otherPath + '"]').click();
+      await page.waitForURL('**' + otherPath);
+      assert.equal(await page.locator('html').getAttribute('lang'), (lang === 'fr' ? 'en' : 'fr') + '-CA');
+      assert.deepEqual(errors, []);
+      await context.close();
+      console.log('PASS archive', lang, width);
+    }
+  }
+
   const noJs = await browser.newContext({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
   const noJsPage = await noJs.newPage();
   const noJsResponse = await noJsPage.goto(origin + '/fr/revue/');
   assert.equal(noJsResponse.status(), 200);
   assert.equal(await noJsPage.locator('h1').textContent(), 'Revue technique');
-  assert.equal(await noJsPage.locator('.pitstop-item').count(), pitstopItemCount);
+  assert.equal(await noJsPage.locator('.pitstop-item').count(), frontItems.length);
   assert.equal(await noJsPage.locator('.guide').count(), 3);
   await noJsPage.locator('.pitstop-filter label[for="cat-quantum"]').click();
-  assert.equal(await noJsPage.locator('.pitstop-item:visible').count(), pitstopCountByCategory.quantum);
+  assert.equal(await noJsPage.locator('.pitstop-item:visible').count(), frontCountByCategory.quantum);
   await noJs.close();
   console.log('PASS pitstop no-js filter');
 

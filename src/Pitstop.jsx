@@ -1,5 +1,10 @@
 import React from "react";
 import pitstop from "./data/pitstop.json";
+import {
+  archivePitstopItems,
+  frontPitstopItems,
+  groupPitstopItemsByEdition
+} from "./pitstopFeed.js";
 
 const MM_PER_IN = 25.4;
 
@@ -11,7 +16,12 @@ const copy = {
     edition: "Édition",
     feedTitle: "Fil du matin",
     feedHeading: "Lectures retenues",
-    feedIntro: "Quatre lectures retenues pour cette édition. Le filtre fonctionne sans quitter la page.",
+    feedIntro: "Les lectures les plus récentes. Le filtre fonctionne sans quitter la page.",
+    archiveLink: "Archives",
+    archiveTitle: "Archives",
+    archiveIntro: "Lectures plus anciennes, groupées par édition. Le filtre fonctionne sans quitter la page.",
+    archiveEmpty: "Aucun article archivé pour le moment.",
+    backToBrief: "Retour à la revue",
     filterLabel: "Filtrer par catégorie",
     openSource: "Lire l’article source",
     takeawayLabel: "À retenir en atelier",
@@ -54,7 +64,12 @@ const copy = {
     edition: "Edition",
     feedTitle: "Morning feed",
     feedHeading: "Selected reads",
-    feedIntro: "Four reads selected for this edition. The category filter works on this page.",
+    feedIntro: "The most recent reads. The category filter works on this page.",
+    archiveLink: "Archive",
+    archiveTitle: "Archive",
+    archiveIntro: "Older reads, grouped by edition. The category filter works on this page.",
+    archiveEmpty: "No archived articles yet.",
+    backToBrief: "Back to the brief",
     filterLabel: "Filter by category",
     openSource: "Read the source article",
     takeawayLabel: "Shop-floor takeaway",
@@ -134,7 +149,54 @@ function MassOutputs({ grams, lang, t, prefix }) {
   );
 }
 
-export default function Pitstop({ lang }) {
+function PitstopCard({ item, lang, t }) {
+  return (
+    <article
+      className="card pitstop-item"
+      data-category={item.category}
+    >
+      <div className="accent" />
+      <div className="kicker">{item.categoryLabel[lang]}</div>
+      <h3>{item.title}</h3>
+      <p className="item-meta">
+        <span>{item.source}</span>
+        <span>{item.dateLabel[lang]}</span>
+      </p>
+      <p className="takeaway-label">{t.takeawayLabel}</p>
+      <p>{item.takeaway[lang]}</p>
+      <a
+        className="source-link"
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t.openSource}
+      </a>
+    </article>
+  );
+}
+
+function PitstopFilters({ lang, t, children }) {
+  return (
+    <div className="pitstop-filter">
+      <p className="filter-label" id="filter-label">{t.filterLabel}</p>
+      {pitstop.categories.map((category, index) => (
+        <React.Fragment key={category.id}>
+          <input
+            type="radio"
+            name="pitstop-category"
+            id={"cat-" + category.id}
+            defaultChecked={index === 0}
+          />
+          <label htmlFor={"cat-" + category.id}>{category.labels[lang]}</label>
+        </React.Fragment>
+      ))}
+      {children}
+    </div>
+  );
+}
+
+export default function Pitstop({ lang, page = "pitstop" }) {
   const t = copy[lang];
   const tools = pitstop.tools;
   const defaultWire = tools.wireOptions.find((option) => option.id === tools.defaultWireId);
@@ -144,6 +206,53 @@ export default function Pitstop({ lang }) {
   const defaultRoundG = roundMassG(100, 25, defaultAlloy.densityGPerCm3);
   const home = "/" + lang + "/";
   const contact = home + "#contact";
+  const briefHref = lang === "fr" ? "/fr/revue/" : "/en/brief/";
+  const archiveHref = briefHref + "archive/";
+  const frontItems = frontPitstopItems(pitstop);
+  const archiveItems = archivePitstopItems(pitstop);
+  const archiveGroups = groupPitstopItemsByEdition(archiveItems, pitstop);
+
+  if (page === "archive") {
+    return (
+      <main id="main" className="pitstop">
+        <section className="hero pitstop-hero" id="pitstop-home">
+          <div className="container">
+            <div className="eyebrow">{t.kicker} {pitstop.editionNumber}</div>
+            <h1>{t.archiveTitle}</h1>
+            <p className="intro">{t.archiveIntro}</p>
+            <p className="edition-line">
+              <a className="source-link" href={briefHref}>{t.backToBrief}</a>
+            </p>
+          </div>
+        </section>
+
+        <section id="archive">
+          <div className="container">
+            {archiveItems.length === 0 ? (
+              <p className="lead" id="archive-empty">{t.archiveEmpty}</p>
+            ) : (
+              <PitstopFilters lang={lang} t={t}>
+                {archiveGroups.map((group) => (
+                  <section
+                    className="archive-edition"
+                    key={group.editionNumber + "-" + group.editionDate}
+                    data-edition={group.editionNumber}
+                  >
+                    <h2>{t.edition} #{group.editionNumber} · {group.editionDate}</h2>
+                    <div className="pitstop-feed" aria-labelledby="filter-label">
+                      {group.items.map((item) => (
+                        <PitstopCard key={item.id} item={item} lang={lang} t={t} />
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </PitstopFilters>
+            )}
+          </div>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main id="main" className="pitstop">
@@ -163,48 +272,17 @@ export default function Pitstop({ lang }) {
           <p className="section-kicker">{t.feedTitle}</p>
           <h2>{t.feedHeading}</h2>
           <p className="lead">{t.feedIntro}</p>
+          <p className="archive-nav">
+            <a className="source-link" href={archiveHref}>{t.archiveLink}</a>
+          </p>
 
-          <div className="pitstop-filter">
-            <p className="filter-label" id="filter-label">{t.filterLabel}</p>
-            {pitstop.categories.map((category, index) => (
-              <React.Fragment key={category.id}>
-                <input
-                  type="radio"
-                  name="pitstop-category"
-                  id={"cat-" + category.id}
-                  defaultChecked={index === 0}
-                />
-                <label htmlFor={"cat-" + category.id}>{category.labels[lang]}</label>
-              </React.Fragment>
-            ))}
+          <PitstopFilters lang={lang} t={t}>
             <div className="pitstop-feed" aria-labelledby="filter-label">
-              {pitstop.items.map((item) => (
-                <article
-                  className="card pitstop-item"
-                  key={item.id}
-                  data-category={item.category}
-                >
-                  <div className="accent" />
-                  <div className="kicker">{item.categoryLabel[lang]}</div>
-                  <h3>{item.title}</h3>
-                  <p className="item-meta">
-                    <span>{item.source}</span>
-                    <span>{item.dateLabel[lang]}</span>
-                  </p>
-                  <p className="takeaway-label">{t.takeawayLabel}</p>
-                  <p>{item.takeaway[lang]}</p>
-                  <a
-                    className="source-link"
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t.openSource}
-                  </a>
-                </article>
+              {frontItems.map((item) => (
+                <PitstopCard key={item.id} item={item} lang={lang} t={t} />
               ))}
             </div>
-          </div>
+          </PitstopFilters>
         </div>
       </section>
 
