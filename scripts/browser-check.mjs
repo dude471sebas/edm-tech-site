@@ -78,6 +78,21 @@ async function assertDesktopNav(page, lang, width) {
   assert.ok(tops.every((top) => Math.abs(top - tops[0]) < 2), lang + ' ' + width + ' desktop nav wrapped');
 }
 
+async function assertFooterSocial(page, lang) {
+  const instagram = page.locator('footer a[href="https://www.instagram.com/edmtech.ca/"]');
+  const facebook = page.locator('footer a[href="https://www.facebook.com/profile.php?id=61598213339347"]');
+  assert.equal(await instagram.count(), 1);
+  assert.equal(await facebook.count(), 1);
+  assert.equal(await instagram.getAttribute('target'), '_blank');
+  assert.equal(await facebook.getAttribute('target'), '_blank');
+  assert.equal(await instagram.getAttribute('rel'), 'noopener');
+  assert.equal(await facebook.getAttribute('rel'), 'noopener');
+  assert.equal(await instagram.getAttribute('aria-label'), lang === 'fr' ? 'EDM-TECH sur Instagram (@edmtech.ca)' : 'EDM-TECH on Instagram (@edmtech.ca)');
+  assert.equal(await facebook.getAttribute('aria-label'), lang === 'fr' ? 'EDM-TECH sur Facebook' : 'EDM-TECH on Facebook');
+  assert.equal(await instagram.locator('svg').count(), 1);
+  assert.equal(await facebook.locator('svg').count(), 1);
+}
+
 try {
   for (let i = 0; i < 60; i++) {
     try { if ((await fetch(origin)).ok) break; } catch {}
@@ -108,6 +123,7 @@ try {
       assert.equal(await page.locator('#why article').count(), 6);
       assert.equal(await page.locator('#contact .checklist li').count(), 9);
       assert.equal(await page.locator('#pitstop-teaser').count(), 1);
+      await assertFooterSocial(page, lang);
       await assertNoOverflow(page, lang, width);
       const fontFamily = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
       assert.doesNotMatch(fontFamily, /Times/i, lang + ' ' + width + ' fell back to a serif font: ' + fontFamily);
@@ -160,6 +176,7 @@ try {
       assert.equal(await page.locator('#kerf-tool').count(), 1);
       assert.equal(await page.locator('#stock-tool').count(), 1);
       assert.equal(await page.locator('.disclaimer').count(), 2);
+      await assertFooterSocial(page, lang);
       await assertNoOverflow(page, 'pitstop-' + lang, width);
       await assertPalette(page, lang, width);
       await assertDesktopNav(page, 'pitstop-' + lang, width);
@@ -216,6 +233,7 @@ try {
       assert.equal(await page.locator('h1').textContent(), lang === 'fr' ? 'Archives' : 'Archive');
       assert.equal(await page.locator('.pitstop-item').count(), archiveItems.length);
       assert.equal(await page.locator('a[href="' + path + '"]').count() >= 1, true);
+      await assertFooterSocial(page, lang);
       await assertNoOverflow(page, 'archive-' + lang, width);
       await assertPalette(page, lang, width);
       await assertDesktopNav(page, 'archive-' + lang, width);

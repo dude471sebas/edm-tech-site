@@ -4,6 +4,19 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
 const origin = 'https://www.edm-tech.ca';
+const ogImage = origin + '/images/wire-edm-fixture.jpg';
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'EDM-TECH',
+  url: origin,
+  email: 'info@edm-tech.ca',
+  sameAs: [
+    'https://www.instagram.com/edmtech.ca/',
+    'https://www.facebook.com/profile.php?id=61598213339347'
+  ]
+};
+
 const pages = {
   home: {
     fr: {
@@ -65,6 +78,14 @@ const routes = [
   { path: 'en/brief/archive', lang: 'en', page: 'archive' }
 ];
 
+function escapeHtml(value) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
 const vite = await createServer({
   server: { middlewareMode: true, watch: null },
   appType: 'custom'
@@ -77,13 +98,30 @@ try {
 
   for (const route of routes) {
     const { title, description, canonical, fr, en } = pages[route.page][route.lang];
+    const locale = route.lang === 'fr' ? 'fr_CA' : 'en_CA';
+    const alternateLocale = route.lang === 'fr' ? 'en_CA' : 'fr_CA';
+    const pageUrl = origin + canonical;
+    const safeTitle = escapeHtml(title);
+    const safeDescription = escapeHtml(description);
     const head = [
-      '<title>' + title + '</title>',
-      '<meta name="description" content="' + description + '">',
-      '<link rel="canonical" href="' + origin + canonical + '">',
+      '<title>' + safeTitle + '</title>',
+      '<meta name="description" content="' + safeDescription + '">',
+      '<link rel="canonical" href="' + pageUrl + '">',
       '<link rel="alternate" hreflang="fr-CA" href="' + origin + fr + '">',
       '<link rel="alternate" hreflang="en-CA" href="' + origin + en + '">',
-      '<link rel="alternate" hreflang="x-default" href="' + origin + fr + '">'
+      '<link rel="alternate" hreflang="x-default" href="' + origin + fr + '">',
+      '<meta property="og:title" content="' + safeTitle + '">',
+      '<meta property="og:description" content="' + safeDescription + '">',
+      '<meta property="og:url" content="' + pageUrl + '">',
+      '<meta property="og:type" content="website">',
+      '<meta property="og:locale" content="' + locale + '">',
+      '<meta property="og:locale:alternate" content="' + alternateLocale + '">',
+      '<meta property="og:image" content="' + ogImage + '">',
+      '<meta name="twitter:card" content="summary_large_image">',
+      '<meta name="twitter:title" content="' + safeTitle + '">',
+      '<meta name="twitter:description" content="' + safeDescription + '">',
+      '<meta name="twitter:image" content="' + ogImage + '">',
+      '<script type="application/ld+json">' + JSON.stringify(organization) + '</script>'
     ].join('\n    ');
     const output = template
       .replace('lang="fr-CA"', 'lang="' + route.lang + '-CA"')
