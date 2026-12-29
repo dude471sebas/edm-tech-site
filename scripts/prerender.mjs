@@ -21,14 +21,14 @@ const pages = {
   home: {
     fr: {
       title: 'EDM-TECH | Électroérosion et tournage CNC à Sherbrooke',
-      description: 'Atelier à Sherbrooke spécialisé en électroérosion à fil, tournage CNC et perçage par électroérosion pour les prototypes et les petites séries.',
+      description: 'Atelier à Sherbrooke spécialisé en électroérosion à fil, tournage CNC, perçage par électroérosion et extraction de tarauds brisés pour les prototypes et les petites séries.',
       canonical: '/fr/',
       fr: '/fr/',
       en: '/en/'
     },
     en: {
       title: 'EDM-TECH | EDM and CNC Turning in Sherbrooke',
-      description: 'Sherbrooke machine shop providing wire EDM, CNC turning and EDM drilling for prototypes and small production runs.',
+      description: 'Sherbrooke machine shop providing wire EDM, CNC turning, EDM drilling and broken tap extraction for prototypes and small production runs.',
       canonical: '/en/',
       fr: '/fr/',
       en: '/en/'

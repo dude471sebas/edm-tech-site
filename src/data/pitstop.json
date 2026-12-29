@@ -6,7 +6,7 @@
     "categories": "Filter pills read category ids. Keep labels.fr and labels.en in sync.",
     "guides": "Evergreen technical guides. Keep three concise bilingual guides unless the shop publishes a replacement.",
     "tools": "UI copy and reference data for the two bench tools. Formulas live in the page script: kerf = wireDiameter + 2 * sparkGapPerSide; minInternalRadius = wireDiameter / 2 + sparkGapPerSide. Mass uses densityGPerCm3 and millimetre inputs.",
-    "constraints": "EDM-TECH wire EDM uses standard 0.25 mm (0.010 in) wire only. 0.20 mm and 0.15 mm wire options are industry references, not shop capabilities. Tools are estimates only."
+    "constraints": "Tools are estimates only."
   },
   "editionNumber": 2,
   "editionDate": "2026-12-29",
@@ -151,17 +151,17 @@
     {
       "id": "wire-edm-radius-kerf",
       "title": {
-        "fr": "Rayon intérieur minimal et saignée en électroérosion à fil (fil standard 0,25 mm)",
-        "en": "Wire EDM minimum internal radius and overcut (0.25 mm standard wire)"
+        "fr": "Rayon intérieur minimal et saignée en électroérosion à fil",
+        "en": "Wire EDM minimum internal radius and overcut"
       },
       "body": {
         "fr": [
-          "Le fil standard EDM-TECH mesure 0,25 mm (0,010 po), donc son rayon est 0,125 mm. Le rayon intérieur pratique d’un coin est ce rayon plus l’écart d’étincelle d’un côté, soit environ 0,15 mm selon l’écart réel. La saignée est plus large que le fil: diamètre du fil plus deux fois l’écart d’étincelle.",
-          "Spécifier un coin plus serré que la fonction ne l’exige allonge le temps de coupe et augmente le risque, surtout si le dessin force un fil plus fin que le fil standard de 0,25 mm utilisé à l’atelier. Une passe d’ébauche laisse une surface plus rugueuse et une couche recoulée; les passes de finition améliorent l’état de surface et amincissent cette couche. Indiquez le rayon maximal admissible, pas un coin parfaitement vif."
+          "Le rayon intérieur pratique d’un coin est le rayon du fil plus l’écart d’étincelle d’un côté. La saignée est plus large que le fil: diamètre du fil plus deux fois l’écart d’étincelle.",
+          "Spécifier un coin plus serré que la fonction ne l’exige allonge le temps de coupe et augmente le risque. Une passe d’ébauche laisse une surface plus rugueuse et une couche recoulée; les passes de finition améliorent l’état de surface et amincissent cette couche. Indiquez le rayon maximal admissible, pas un coin parfaitement vif."
         ],
         "en": [
-          "EDM-TECH standard wire is 0.25 mm (0.010 in), so the wire radius is 0.125 mm. The practical inside corner radius is that radius plus the spark gap on one side, about 0.15 mm depending on the actual gap. Kerf is wider than the wire: wire diameter plus twice the spark gap.",
-          "Calling out a tighter corner than the function needs adds cycle time and risk, especially if the drawing forces a finer wire than the shop’s standard 0.25 mm wire. A roughing pass leaves a rougher surface and a recast layer; skim passes improve finish and thin that layer. Specify the maximum allowable radius, not a perfectly sharp internal corner."
+          "The practical inside corner radius is the wire radius plus the spark gap on one side. Kerf is wider than the wire: wire diameter plus twice the spark gap.",
+          "Calling out a tighter corner than the function needs adds cycle time and risk. A roughing pass leaves a rougher surface and a recast layer; skim passes improve finish and thin that layer. Specify the maximum allowable radius, not a perfectly sharp internal corner."
         ]
       }
     },
@@ -207,8 +207,8 @@
         "diameterMm": 0.25,
         "shopStandard": true,
         "labels": {
-          "fr": "0,25 mm / 0,010 po (standard)",
-          "en": "0.25 mm / 0.010 in (standard)"
+          "fr": "0,25 mm / 0,010 po",
+          "en": "0.25 mm / 0.010 in"
         }
       },
       {
@@ -216,8 +216,8 @@
         "diameterMm": 0.2,
         "shopStandard": false,
         "labels": {
-          "fr": "0,20 mm — référence seulement",
-          "en": "0.20 mm — reference only"
+          "fr": "0,20 mm",
+          "en": "0.20 mm"
         }
       },
       {
@@ -225,8 +225,8 @@
         "diameterMm": 0.15,
         "shopStandard": false,
         "labels": {
-          "fr": "0,15 mm — référence seulement",
-          "en": "0.15 mm — reference only"
+          "fr": "0,15 mm",
+          "en": "0.15 mm"
         }
       }
     ],
