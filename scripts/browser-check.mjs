@@ -115,8 +115,8 @@ try {
       assert.equal(response.status(), 200);
       await page.locator('.hero-image').evaluate((img) => img.decode());
       const machinePhotos = page.locator('.machine-photo');
-      assert.equal(await machinePhotos.count(), 2);
-      for (let i = 0; i < 2; i++) {
+      assert.equal(await machinePhotos.count(), 3);
+      for (let i = 0; i < 3; i++) {
         await machinePhotos.nth(i).evaluate((img) => img.decode());
       }
       await page.screenshot({ path: 'browser-screenshots/' + lang + '-' + width + '.png', fullPage: true });
@@ -125,11 +125,13 @@ try {
       assert.deepEqual(await machinePhotos.evaluateAll((images) => images.map((img) => img.getAttribute('alt'))), lang === 'fr'
         ? [
             "Électroérosion à fil Charmilles Robofil 240SL en coupe immergée à l'atelier EDM-TECH, Sherbrooke",
-            "Tourelle du tour CNC Miyano BND-51C2 avec outils motorisés à l'atelier EDM-TECH, Sherbrooke"
+            "Tourelle du tour CNC Miyano BND-51C2 avec outils motorisés à l'atelier EDM-TECH, Sherbrooke",
+            "Perceuse EDM Castek avec électrode en laiton perçant un trou de départ à l'atelier"
           ]
         : [
             'Charmilles Robofil 240SL wire EDM cutting submerged in the EDM-TECH shop, Sherbrooke',
-            'Miyano BND-51C2 CNC lathe turret with live tooling in the EDM-TECH shop, Sherbrooke'
+            'Miyano BND-51C2 CNC lathe turret with live tooling in the EDM-TECH shop, Sherbrooke',
+            'Castek EDM drill with brass electrode drilling a start hole in the shop'
           ]);
       assert.equal(await page.locator('#supporting article').count(), 2);
       assert.equal(await page.locator('#applications article').count(), 5);

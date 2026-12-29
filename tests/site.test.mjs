@@ -33,6 +33,7 @@ const locales = {
       'Rétroaction de conception pour la fabrication (DFM), optimisation de conception propre à l’électroérosion, aide au choix des matériaux, développement de prototypes, soutien à la conception d’assemblages, résolution pratique de problèmes mécaniques et réduction des coûts par modification de la géométrie.',
       'Tourelle du tour CNC Miyano BND-51C2 avec outils motorisés à l&#x27;atelier EDM-TECH, Sherbrooke',
       'Électroérosion à fil Charmilles Robofil 240SL en coupe immergée à l&#x27;atelier EDM-TECH, Sherbrooke',
+      'Perceuse EDM Castek avec électrode en laiton perçant un trou de départ à l&#x27;atelier',
       'Industries et applications',
       'Technologie quantique',
       'Photonique et optique',
@@ -73,6 +74,7 @@ const locales = {
       'Design for manufacturing (DFM) feedback, design optimization specific to EDM, help with material selection, prototype development, assembly design support, practical mechanical problem solving and cost reduction through geometry changes.',
       'Miyano BND-51C2 CNC lathe turret with live tooling in the EDM-TECH shop, Sherbrooke',
       'Charmilles Robofil 240SL wire EDM cutting submerged in the EDM-TECH shop, Sherbrooke',
+      'Castek EDM drill with brass electrode drilling a start hole in the shop',
       'Industries &amp; applications',
       'Quantum technology',
       'Photonics &amp; optics',
@@ -146,7 +148,7 @@ for (const [locale, expected] of Object.entries(locales)) {
       assert.ok(page.includes(image));
       assert.ok((await stat('dist' + image)).size > 0);
     }
-    for (const name of ['miyano-turret', 'robofil-wire-edm']) {
+    for (const name of ['miyano-turret', 'robofil-wire-edm', 'castek-edm-drill']) {
       for (const width of [600, 1200]) {
         for (const ext of ['webp', 'jpg']) {
           const image = '/images/' + name + '-' + width + '.' + ext;
