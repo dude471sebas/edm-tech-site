@@ -7,6 +7,11 @@ const origin = 'http://127.0.0.1:4173';
 const pitstop = JSON.parse(await readFile('src/data/pitstop.json', 'utf8'));
 const pitstopItemCount = pitstop.items.length;
 assert.ok(pitstopItemCount >= 1);
+const pitstopCountByCategory = Object.fromEntries(
+  pitstop.categories
+    .filter((category) => category.id !== 'all')
+    .map((category) => [category.id, pitstop.items.filter((item) => item.category === category.id).length])
+);
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {stdio:'inherit'});
 let browser;
 
@@ -129,11 +134,15 @@ try {
       await assertPalette(page, lang, width);
       await assertDesktopNav(page, 'pitstop-' + lang, width);
 
-      const wireLabel = lang === 'fr' ? 'Électroérosion à fil' : 'Wire EDM';
-      await page.locator('.pitstop-filter label', { hasText: wireLabel }).click();
-      assert.equal(await page.locator('.pitstop-item:visible').count(), 1);
-      assert.equal(await page.locator('.pitstop-item:visible').getAttribute('data-category'), 'wire');
-      const allLabel = lang === 'fr' ? 'Tous' : 'All';
+      for (const category of pitstop.categories.filter((entry) => entry.id !== 'all')) {
+        await page.locator('.pitstop-filter label', { hasText: category.labels[lang] }).click();
+        const visibleItems = page.locator('.pitstop-item:visible');
+        assert.equal(await visibleItems.count(), pitstopCountByCategory[category.id]);
+        for (let i = 0; i < pitstopCountByCategory[category.id]; i++) {
+          assert.equal(await visibleItems.nth(i).getAttribute('data-category'), category.id);
+        }
+      }
+      const allLabel = pitstop.categories.find((category) => category.id === 'all').labels[lang];
       await page.locator('.pitstop-filter label', { hasText: allLabel }).click();
       assert.equal(await page.locator('.pitstop-item:visible').count(), pitstopItemCount);
 
@@ -170,7 +179,7 @@ try {
   assert.equal(await noJsPage.locator('.pitstop-item').count(), pitstopItemCount);
   assert.equal(await noJsPage.locator('.guide').count(), 3);
   await noJsPage.locator('.pitstop-filter label[for="cat-quantum"]').click();
-  assert.equal(await noJsPage.locator('.pitstop-item:visible').count(), 1);
+  assert.equal(await noJsPage.locator('.pitstop-item:visible').count(), pitstopCountByCategory.quantum);
   await noJs.close();
   console.log('PASS pitstop no-js filter');
 

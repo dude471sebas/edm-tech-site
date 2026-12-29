@@ -222,19 +222,14 @@ const pitstopLocales = {
   }
 };
 
-const pitstopSources = [
-  'https://www.cavitymold.com/when-to-specify-wire-edm-cnc-machined-parts/',
-  'https://www.mdpi.com/2076-0825/16/1/6',
-  'https://www.us-tech.com/RelId/2041129/pagenum/21/ISvars/default/Automating_Photonic_Alignment_Addresses_Silicon_Photonics_Production_Bottleneck.htm',
-  'https://www.eweek.com/news/quobly-stmicroelectronics-qsoi-28nm-qubits-emea/'
-];
-
-const pitstopTitles = [
-  'When Should a CNC Part Be Wire EDM Cut? Corners, Tolerances, Finish, and Drawing Callouts',
-  'Software-Assisted Forward Design and Experimental Validation of a Two-Degree-of-Freedom Piezoelectric Nanopositioning Stage',
-  'Automating Photonic Alignment Addresses Silicon Photonics Production Bottleneck',
-  'ST and Quobly Put Qubits and Control Circuits on One 28nm Platform'
-];
+function htmlText(value) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#x27;');
+}
 
 const pitstopBanned = [
   /\bISO\b/i,
@@ -267,17 +262,20 @@ for (const [locale, expected] of Object.entries(pitstopLocales)) {
     const pitstop = JSON.parse(await readFile('src/data/pitstop.json', 'utf8'));
     assert.match(pitstop.editionDate, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(page.includes(pitstop.editionDate));
+    assert.ok(page.includes((locale === 'fr' ? 'Édition #' : 'Edition #') + pitstop.editionNumber));
     for (const filter of expected.filters) {
       assert.ok(page.includes(filter), locale + ' missing filter ' + filter);
     }
-    for (const title of pitstopTitles) {
-      assert.ok(page.includes(title), locale + ' missing title ' + title);
-    }
-    for (const url of pitstopSources) {
-      assert.ok(page.includes('href="' + url + '"'), locale + ' missing source ' + url);
-    }
     const pitstopItemCount = pitstop.items.length;
     assert.ok(pitstopItemCount >= 1);
+    for (const item of pitstop.items) {
+      assert.ok(page.includes(htmlText(item.title)), locale + ' missing title ' + item.title);
+      assert.ok(page.includes('href="' + item.url + '"'), locale + ' missing source ' + item.url);
+      assert.ok(page.includes(htmlText(item.source)), locale + ' missing source name ' + item.source);
+      assert.ok(page.includes(htmlText(item.dateLabel[locale])), locale + ' missing date ' + item.dateLabel[locale]);
+      assert.ok(page.includes(htmlText(item.categoryLabel[locale])), locale + ' missing category ' + item.categoryLabel[locale]);
+      assert.ok(page.includes(htmlText(item.takeaway[locale])), locale + ' missing takeaway for ' + item.id);
+    }
     assert.equal((page.match(/target="_blank"/g) || []).length, pitstopItemCount);
     assert.equal((page.match(/rel="noopener noreferrer"/g) || []).length, pitstopItemCount);
     assert.equal((page.match(/class="card pitstop-item"/g) || []).length, pitstopItemCount);
