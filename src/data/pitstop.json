@@ -8,8 +8,8 @@
     "tools": "UI copy and reference data for the two bench tools. Formulas live in the page script: kerf = wireDiameter + 2 * sparkGapPerSide; minInternalRadius = wireDiameter / 2 + sparkGapPerSide. Mass uses densityGPerCm3 and millimetre inputs.",
     "constraints": "EDM-TECH wire EDM uses standard 0.25 mm (0.010 in) wire only. 0.20 mm and 0.15 mm wire options are industry references, not shop capabilities. Tools are estimates only."
   },
-  "editionNumber": 1,
-  "editionDate": "2026-12-28",
+  "editionNumber": 2,
+  "editionDate": "2026-12-29",
   "categories": [
     { "id": "all", "labels": { "fr": "Tous", "en": "All" } },
     { "id": "wire", "labels": { "fr": "Électroérosion à fil", "en": "Wire EDM" } },
@@ -18,6 +18,62 @@
     { "id": "quantum", "labels": { "fr": "Quantique", "en": "Quantum" } }
   ],
   "items": [
+    {
+      "id": "engtechnica-theon-safran-gimbals-2026-12-22",
+      "category": "photonics",
+      "source": "ENGtechnica",
+      "date": "2026-12-22",
+      "dateLabel": { "fr": "22 décembre 2026", "en": "22 December 2026" },
+      "url": "https://engtechnica.com/theon-safran-form-jv-to-develop-airborne-land-and-naval-gimbals/",
+      "title": "Theon, Safran form JV to develop airborne, land and naval gimbals",
+      "categoryLabel": { "fr": "Optronique et défense", "en": "Optronics & Defense" },
+      "takeaway": {
+        "fr": "La coentreprise Theon–Safran intègre les gimbals compacts de MERIO et prévoit deux nouveaux gimbals électro-optiques et infrarouges aéroportés en 2027, signe d’une demande soutenue pour des tourelles optroniques petites, rigides et étanches sur drones, véhicules et navires. En atelier, cela se traduit par des étriers et boîtiers minces en aluminium ou en titane : l’électroérosion à fil découpe fentes et profils sans effort de coupe, tandis que le tournage CNC assure la concentricité des portées de roulements et de joints.",
+        "en": "The Theon–Safran joint venture folds in MERIO's compact gimbals and plans two new airborne electro-optical/infrared gimbals for 2027, a sign of sustained demand for small, stiff, sealed optronic turrets on drones, vehicles and ships. On the shop floor that means thin aluminium or titanium yokes and housings: wire EDM cuts slots and profiles with no cutting force, while CNC turning keeps bearing and seal seats concentric."
+      }
+    },
+    {
+      "id": "dronexl-neros-bandit-2026-12-24",
+      "category": "flexures",
+      "source": "DroneXL",
+      "date": "2026-12-24",
+      "dateLabel": { "fr": "24 décembre 2026", "en": "24 December 2026" },
+      "url": "https://dronexl.co/2026/12/24/neros-bandit-interceptor-shipping-ukraine-socom-marines/",
+      "title": "Neros Says Bandit Interceptor Is Shipping to Ukraine, SOCOM, Marines",
+      "categoryLabel": { "fr": "Drones et systèmes autonomes", "en": "Drones & Autonomous Systems" },
+      "takeaway": {
+        "fr": "Selon Neros, son intercepteur Bandit est passé d’une feuille blanche aux utilisateurs finaux en moins de neuf mois, la conception étant jugée prête pour la production le 2 décembre avant l’annonce des livraisons le 23 décembre. Des cycles aussi courts favorisent les pièces pensées pour l’itération rapide : l’électroérosion à fil découpe supports moteurs et ferrures de bras directement dans la plaque, sans outillage dédié, avant de figer la géométrie pour l’usinage CNC en série.",
+        "en": "Neros says its Bandit interceptor went from a blank sheet to end users in under nine months, with the design called production-intent on December 2 and shipments announced on December 23. Cycles that short reward parts built for fast iteration: wire EDM cuts motor mounts and arm brackets straight from plate without dedicated tooling, before the geometry is frozen for series CNC machining."
+      }
+    },
+    {
+      "id": "x-todd-hannigan-titanium-sponge-2026-12-28",
+      "category": "wire",
+      "source": "X — @todd_hannigan",
+      "date": "2026-12-28",
+      "dateLabel": { "fr": "28 décembre 2026", "en": "28 December 2026" },
+      "url": "https://x.com/todd_hannigan/status/2137637984375845125",
+      "title": "Titanium sponge flagged as a single point of failure for aerospace (post citing the House Select Committee report)",
+      "categoryLabel": { "fr": "Matériaux et usinage", "en": "Materials & Machining" },
+      "takeaway": {
+        "fr": "Le message cite le rapport du comité spécial de la Chambre des représentants américaine qui désigne l’éponge de titane comme point de défaillance unique pour l’aérospatiale, avec seulement quatre producteurs certifiés pour les moteurs en décembre 2025. Quand les délais de barres et de plaques de titane s’allongent, les profils découpés au fil et imbriqués serré dans la plaque réduisent les rebuts par rapport à l’usinage dans un brut surdimensionné.",
+        "en": "The post quotes the U.S. House Select Committee report flagging titanium sponge as a single point of failure for aerospace, with only four certified engine-grade sponge producers as of December 2025. When titanium bar and plate lead times stretch, wire-cut profiles nested tightly in the plate waste far less material than machining from oversize stock."
+      }
+    },
+    {
+      "id": "scienmag-haynes-230-wire-edm-2026-10-28",
+      "category": "wire",
+      "source": "Scienmag",
+      "date": "2026-10-28",
+      "dateLabel": { "fr": "28 octobre 2026", "en": "28 October 2026" },
+      "url": "https://scienmag.com/wire-edm-unlocks-haynes-230-superalloy-machining-with-optimized-cutting-rate-and-surface-finish/",
+      "title": "Wire EDM unlocks Haynes 230 superalloy machining with optimized cutting rate and surface finish",
+      "categoryLabel": { "fr": "Électroérosion à fil et superalliages", "en": "Wire EDM & Superalloys" },
+      "takeaway": {
+        "fr": "Dans une étude de 52 essais sur le Haynes 230 avec un fil de laiton zingué de 0,25 mm, la tension d’étincelage et le temps d’impulsion expliquent l’essentiel des variations de vitesse de coupe et de rugosité, alors que le courant de crête, l’avance du fil et sa tension ont un effet négligeable dans les plages testées. Le réglage équilibré a donné environ 1,80 mm/min pour 1,66 µm de rugosité, soit environ 2,77 fois plus vite que le réglage le plus lisse : sur un superalliage, chiffrez séparément la vitesse d’ébauche et les exigences de finition.",
+        "en": "In a 52-run study on Haynes 230 cut with 0.25 mm zinc-coated brass wire, spark-gap voltage and pulse-on time drove most of the variation in cutting rate and roughness, while peak current, wire feed and wire tension had negligible effect within the tested ranges. The balanced setting gave about 1.80 mm/min at 1.66 µm roughness, roughly 2.77 times faster than the smoothest setting, so quote superalloy profiles by separating roughing speed from finish requirements."
+      }
+    },
     {
       "id": "cavitymold-wire-edm-2026-12-23",
       "category": "wire",
