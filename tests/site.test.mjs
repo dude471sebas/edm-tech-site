@@ -310,7 +310,7 @@ for (const [locale, expected] of Object.entries(pitstopLocales)) {
     for (const item of archiveItems) {
       assert.equal(page.includes(htmlText(item.title)), false, locale + ' main page still shows archived title ' + item.title);
     }
-    assert.equal((page.match(/target="_blank"/g) || []).length, frontItems.length);
+    assert.equal((page.match(/target="_blank"/g) || []).length, frontItems.length + 2);
     assert.equal((page.match(/rel="noopener noreferrer"/g) || []).length, frontItems.length);
     assert.equal((page.match(/class="card pitstop-item"/g) || []).length, frontItems.length);
     assert.ok(page.includes(expected.takeaway));
@@ -377,7 +377,7 @@ for (const [locale, expected] of Object.entries(archiveLocales)) {
     }
     assert.equal(archiveItems.length, Math.max(0, pitstop.items.length - 10));
     assert.equal((page.match(/class="card pitstop-item"/g) || []).length, archiveItems.length);
-    assert.equal((page.match(/target="_blank"/g) || []).length, archiveItems.length);
+    assert.equal((page.match(/target="_blank"/g) || []).length, archiveItems.length + 2);
     if (archiveItems.length === 0) {
       assert.ok(page.includes(expected.empty));
       assert.equal(page.includes('id="archive-empty"'), true);
@@ -400,5 +400,132 @@ for (const [locale, expected] of Object.entries(archiveLocales)) {
     }
     assert.equal(page.includes('fonts.gstatic'), false);
     assert.match(page, /"Segoe UI"/);
+  });
+}
+
+function escapeHtml(value) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+const socialPages = [
+  {
+    path: 'index.html',
+    lang: 'fr',
+    locale: 'fr_CA',
+    alternateLocale: 'en_CA',
+    title: 'EDM-TECH | Électroérosion et tournage CNC à Sherbrooke',
+    description: 'Atelier à Sherbrooke spécialisé en électroérosion à fil, tournage CNC et perçage par électroérosion pour les prototypes et les petites séries.',
+    url: 'https://www.edm-tech.ca/fr/'
+  },
+  {
+    path: 'fr/index.html',
+    lang: 'fr',
+    locale: 'fr_CA',
+    alternateLocale: 'en_CA',
+    title: 'EDM-TECH | Électroérosion et tournage CNC à Sherbrooke',
+    description: 'Atelier à Sherbrooke spécialisé en électroérosion à fil, tournage CNC et perçage par électroérosion pour les prototypes et les petites séries.',
+    url: 'https://www.edm-tech.ca/fr/'
+  },
+  {
+    path: 'en/index.html',
+    lang: 'en',
+    locale: 'en_CA',
+    alternateLocale: 'fr_CA',
+    title: 'EDM-TECH | EDM and CNC Turning in Sherbrooke',
+    description: 'Sherbrooke machine shop providing wire EDM, CNC turning and EDM drilling for prototypes and small production runs.',
+    url: 'https://www.edm-tech.ca/en/'
+  },
+  {
+    path: 'fr/revue/index.html',
+    lang: 'fr',
+    locale: 'fr_CA',
+    alternateLocale: 'en_CA',
+    title: 'Revue technique | EDM-TECH Sherbrooke',
+    description: 'Revue technique EDM-TECH: lectures d’ingénierie, guides d’électroérosion à fil et outils d’établi pour la conception, la R-D et l’approvisionnement.',
+    url: 'https://www.edm-tech.ca/fr/revue/'
+  },
+  {
+    path: 'en/brief/index.html',
+    lang: 'en',
+    locale: 'en_CA',
+    alternateLocale: 'fr_CA',
+    title: 'Morning Pitstop | EDM-TECH Sherbrooke',
+    description: 'EDM-TECH Morning Pitstop: engineering reads, wire EDM shop guides and bench tools for design, R&D and procurement teams.',
+    url: 'https://www.edm-tech.ca/en/brief/'
+  },
+  {
+    path: 'fr/revue/archive/index.html',
+    lang: 'fr',
+    locale: 'fr_CA',
+    alternateLocale: 'en_CA',
+    title: 'Archives | Revue technique | EDM-TECH Sherbrooke',
+    description: 'Archives de la revue technique EDM-TECH: lectures d’ingénierie plus anciennes, groupées par édition.',
+    url: 'https://www.edm-tech.ca/fr/revue/archive/'
+  },
+  {
+    path: 'en/brief/archive/index.html',
+    lang: 'en',
+    locale: 'en_CA',
+    alternateLocale: 'fr_CA',
+    title: 'Archive | Morning Pitstop | EDM-TECH Sherbrooke',
+    description: 'EDM-TECH Morning Pitstop archive: older engineering reads, grouped by edition.',
+    url: 'https://www.edm-tech.ca/en/brief/archive/'
+  }
+];
+
+const instagramUrl = 'https://www.instagram.com/edmtech.ca/';
+const facebookUrl = 'https://www.facebook.com/profile.php?id=61598213339347';
+const ogImage = 'https://www.edm-tech.ca/images/wire-edm-fixture.jpg';
+
+for (const expected of socialPages) {
+  test(expected.path + ' publishes footer social links, Open Graph tags and Organization JSON-LD', async () => {
+    const page = await readFile('dist/' + expected.path, 'utf8');
+    const instagramLabel = expected.lang === 'fr'
+      ? 'EDM-TECH sur Instagram (@edmtech.ca)'
+      : 'EDM-TECH on Instagram (@edmtech.ca)';
+    const facebookLabel = expected.lang === 'fr'
+      ? 'EDM-TECH sur Facebook'
+      : 'EDM-TECH on Facebook';
+    const socialNav = expected.lang === 'fr' ? 'Réseaux sociaux' : 'Social media';
+
+    assert.ok(page.includes('lang="' + expected.lang + '-CA"'));
+    assert.ok(page.includes('aria-label="' + socialNav + '"'));
+    assert.ok(page.includes('href="' + instagramUrl + '"'));
+    assert.ok(page.includes('href="' + facebookUrl + '"'));
+    assert.ok(page.includes('aria-label="' + instagramLabel + '"'));
+    assert.ok(page.includes('aria-label="' + facebookLabel + '"'));
+    assert.ok(page.includes('@edmtech.ca'));
+    assert.match(page, /<a[^>]*href="https:\/\/www\.instagram\.com\/edmtech\.ca\/"[^>]*target="_blank"[^>]*rel="noopener"/);
+    assert.match(page, /<a[^>]*href="https:\/\/www\.facebook\.com\/profile\.php\?id=61598213339347"[^>]*target="_blank"[^>]*rel="noopener"/);
+    assert.ok(page.includes('<svg'));
+    assert.ok(page.includes('class="footer-social"'));
+
+    const safeTitle = escapeHtml(expected.title);
+    const safeDescription = escapeHtml(expected.description);
+    assert.ok(page.includes('<meta property="og:title" content="' + safeTitle + '">'));
+    assert.ok(page.includes('<meta property="og:description" content="' + safeDescription + '">'));
+    assert.ok(page.includes('<meta property="og:url" content="' + expected.url + '">'));
+    assert.ok(page.includes('<meta property="og:type" content="website">'));
+    assert.ok(page.includes('<meta property="og:locale" content="' + expected.locale + '">'));
+    assert.ok(page.includes('<meta property="og:locale:alternate" content="' + expected.alternateLocale + '">'));
+    assert.ok(page.includes('<meta property="og:image" content="' + ogImage + '">'));
+    assert.ok(page.includes('<meta name="twitter:card" content="summary_large_image">'));
+    assert.equal(page.includes('og:image" content="https://www.edm-tech.ca/images/custom-sensor'), false);
+    assert.ok((await stat('dist/images/wire-edm-fixture.jpg')).size > 0);
+
+    const jsonMatch = page.match(/<script type="application\/ld\+json">([^<]+)<\/script>/);
+    assert.ok(jsonMatch, expected.path + ' missing JSON-LD');
+    const organization = JSON.parse(jsonMatch[1]);
+    assert.deepEqual(Object.keys(organization).sort(), ['@context', '@type', 'email', 'name', 'sameAs', 'url']);
+    assert.equal(organization['@context'], 'https://schema.org');
+    assert.equal(organization['@type'], 'Organization');
+    assert.equal(organization.name, 'EDM-TECH');
+    assert.equal(organization.url, 'https://www.edm-tech.ca');
+    assert.equal(organization.email, 'info@edm-tech.ca');
+    assert.deepEqual(organization.sameAs, [instagramUrl, facebookUrl]);
   });
 }

@@ -120,7 +120,10 @@ const content = {
     copyButton: "Copier le courriel",
     copied: "Courriel copié",
     copyFailed: "Sélectionnez le courriel pour le copier.",
-    footer: "Fabrication de précision · Sherbrooke, Québec"
+    footer: "Fabrication de précision · Sherbrooke, Québec",
+    socialNav: "Réseaux sociaux",
+    instagramLabel: "EDM-TECH sur Instagram (@edmtech.ca)",
+    facebookLabel: "EDM-TECH sur Facebook"
   },
   en: {
     skip: "Skip to content",
@@ -240,9 +243,39 @@ const content = {
     copyButton: "Copy email",
     copied: "Email copied",
     copyFailed: "Select the email address to copy it.",
-    footer: "Precision manufacturing · Sherbrooke, Québec"
+    footer: "Precision manufacturing · Sherbrooke, Québec",
+    socialNav: "Social media",
+    instagramLabel: "EDM-TECH on Instagram (@edmtech.ca)",
+    facebookLabel: "EDM-TECH on Facebook"
   }
 };
+
+const socialLinks = {
+  instagram: "https://www.instagram.com/edmtech.ca/",
+  facebook: "https://www.facebook.com/profile.php?id=61598213339347"
+};
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7zm5 3.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2zM17.2 6.6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"
+      />
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"
+      />
+    </svg>
+  );
+}
 
 const styles = `
   :root {
@@ -516,7 +549,20 @@ const styles = `
     font-size: 14px;
   }
   footer { padding: 28px 0; color: var(--text-2); font-size: 13px; }
-  .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .footer-social { display: flex; align-items: center; gap: 10px; }
+  .footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--divider);
+    background: var(--bg-2);
+    color: var(--text-2);
+  }
+  .footer-social a:hover { color: var(--copper); border-color: var(--copper); }
+  .footer-social svg { display: block; fill: currentColor; }
   .marker {
     height: 1px;
     background: var(--divider);
@@ -937,6 +983,24 @@ export default function App({ lang, page = "home" }) {
         <div className="container footer-inner">
           <span>© {new Date().getFullYear()} EDM-TECH</span>
           <span>{t.footer}</span>
+          <nav className="footer-social" aria-label={t.socialNav}>
+            <a
+              href={socialLinks.instagram}
+              target="_blank"
+              rel="noopener"
+              aria-label={t.instagramLabel}
+            >
+              <InstagramIcon />
+            </a>
+            <a
+              href={socialLinks.facebook}
+              target="_blank"
+              rel="noopener"
+              aria-label={t.facebookLabel}
+            >
+              <FacebookIcon />
+            </a>
+          </nav>
           <a href="mailto:info@edm-tech.ca">info@edm-tech.ca</a>
         </div>
       </footer>
