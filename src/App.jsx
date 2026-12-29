@@ -34,7 +34,7 @@ const content = {
     heroAlt: "Capteur de pression et d'humidité conçu et fabriqué sur mesure",
     heroCaption: "CONCEPTION ET FABRICATION SUR MESURE",
     expertise: "Notre expertise",
-    expertiseIntro: "Trois procédés complémentaires, appuyés par la rectification plane et un accompagnement d’ingénierie, pour les besoins de fabrication spécialisés.",
+    expertiseIntro: "Trois procédés complémentaires, appuyés par la rectification plane et un accompagnement technique, pour les besoins de fabrication spécialisés.",
     services: [
       {
         name: "Électroérosion à fil",
@@ -70,8 +70,8 @@ const content = {
         description: "Surfaces de référence, contrôle d’épaisseur, pièces planes, préparation des pièces et finition."
       },
       {
-        name: "Services d’ingénierie",
-        description: "Conception pour la fabrication (DFM), optimisation de conception propre à l’électroérosion, aide au choix des matériaux, développement de prototypes, conception de montages, résolution de problèmes mécaniques et optimisation des coûts par modification de la géométrie."
+        name: "Soutien à la conception pour la fabrication",
+        description: "Rétroaction de conception pour la fabrication (DFM), optimisation de conception propre à l’électroérosion, aide au choix des matériaux, développement de prototypes, soutien à la conception d’assemblages, résolution pratique de problèmes mécaniques et réduction des coûts par modification de la géométrie."
       }
     ],
     applications: "Industries et applications",
@@ -83,7 +83,7 @@ const content = {
       ["Instrumentation scientifique", "Logements de capteurs, entretoises, pièces de montage et composants pour les montages d’essai."],
       ["Fabrication avancée et sous-traitance", "Profils complexes, petites séries et travaux d’électroérosion en sous-traitance pour les ateliers et les équipes de fabrication."]
     ],
-    approach: "Approche d’ingénierie",
+    approach: "Approche technique",
     approachIntro: "Un parcours clair, de l’exigence fonctionnelle jusqu’à la production répétée.",
     steps: [
       ["01", "Comprendre l’exigence fonctionnelle"],
@@ -94,10 +94,10 @@ const content = {
       ["06", "Affiner et passer à la production répétée"]
     ],
     why: "Pourquoi EDM-TECH",
-    whyIntro: "Un atelier de Sherbrooke où l’ingénierie et la fabrication restent accessibles.",
+    whyIntro: "Un atelier de Sherbrooke où le soutien technique et la fabrication restent accessibles.",
     reasons: [
       ["Accès direct à l’expertise technique", "Vous discutez du projet avec les personnes qui examinent la géométrie et fabriquent les pièces."],
-      ["Ingénierie et fabrication sous un même toit", "La revue de conception, le choix du procédé et l’usinage se font au même endroit."],
+      ["Soutien technique et fabrication sous un même toit", "La revue de conception, le choix du procédé et l’usinage se font au même endroit."],
       ["Prototypes flexibles et petites séries", "Le développement de prototypes et les petites séries s’adaptent au rythme du projet."],
       ["Expérience spécialisée en électroérosion", "L’électroérosion à fil et le perçage par électroérosion sont au cœur de l’atelier."],
       ["Traitement confidentiel des projets", "Une entente de confidentialité (NDA) est disponible avant la divulgation des plans ou des détails du projet."],
@@ -158,10 +158,10 @@ const content = {
     intro: "Wire EDM, CNC turning and EDM drilling for prototypes, complex components and small production runs.",
     contactButton: "Discuss your project",
     exploreButton: "Explore our capabilities",
-    heroAlt: "Custom-engineered pressure and humidity sensor",
-    heroCaption: "CUSTOM ENGINEERING & MANUFACTURING",
+    heroAlt: "Custom-designed and manufactured pressure and humidity sensor",
+    heroCaption: "CUSTOM DESIGN & MANUFACTURING",
     expertise: "Our capabilities",
-    expertiseIntro: "Three complementary processes, supported by surface grinding and engineering assistance, for specialized manufacturing requirements.",
+    expertiseIntro: "Three complementary processes, supported by surface grinding and design for manufacturing support, for specialized manufacturing requirements.",
     services: [
       {
         name: "Wire EDM",
@@ -197,8 +197,8 @@ const content = {
         description: "Reference surfaces, thickness control, flat components, workpiece preparation and finishing."
       },
       {
-        name: "Engineering services",
-        description: "Design for manufacturing (DFM), design optimization specific to EDM, assistance in material selection, prototype development, assembly design, mechanical problem solving and cost optimization through geometry modification."
+        name: "Design for manufacturing support",
+        description: "Design for manufacturing (DFM) feedback, design optimization specific to EDM, help with material selection, prototype development, assembly design support, practical mechanical problem solving and cost reduction through geometry changes."
       }
     ],
     applications: "Industries & applications",
@@ -210,7 +210,7 @@ const content = {
       ["Scientific instrumentation", "Sensor housings, spacers, mounting hardware and components for test fixtures."],
       ["Advanced manufacturing / subcontract EDM", "Complex profiles, small batches and subcontract EDM work for shops and manufacturing teams."]
     ],
-    approach: "Engineering approach",
+    approach: "Technical approach",
     approachIntro: "A clear path from the functional requirement through to repeat production.",
     steps: [
       ["01", "Understand the functional requirement"],
@@ -221,10 +221,10 @@ const content = {
       ["06", "Refine and transition to repeat production"]
     ],
     why: "Why EDM-TECH",
-    whyIntro: "A Sherbrooke shop where engineering and manufacturing stay accessible.",
+    whyIntro: "A Sherbrooke shop where technical support and manufacturing stay accessible.",
     reasons: [
       ["Direct access to technical expertise", "You discuss the project with the people who review the geometry and manufacture the parts."],
-      ["Engineering and manufacturing under one roof", "Design review, process selection and machining happen in the same shop."],
+      ["Technical support and manufacturing under one roof", "Design review, process selection and machining happen in the same shop."],
       ["Flexible prototype development and small-batch runs", "Prototype development and small-batch runs can follow the pace of the project."],
       ["Specialized EDM experience", "Wire EDM and EDM drilling are central to the shop’s work."],
       ["Confidential project handling", "An NDA is available before drawings or project details are disclosed."],
