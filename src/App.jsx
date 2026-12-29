@@ -41,14 +41,18 @@ const content = {
         kicker: "Capacité phare",
         description: "Découpe de profils internes et externes, de fentes étroites et de contours complexes dans les matériaux conducteurs, y compris les pièces déjà trempées. La Charmilles Robofil 240SL utilise uniquement le fil standard de 0,25 mm (0,010 po).",
         machine: "Charmilles Robofil 240SL",
-        detail: "Fil standard 0,25 mm (0,010 po)"
+        detail: "Fil standard 0,25 mm (0,010 po)",
+        image: "robofil-wire-edm",
+        imageAlt: "Électroérosion à fil Charmilles Robofil 240SL en coupe immergée à l'atelier EDM-TECH, Sherbrooke"
       },
       {
         name: "Tournage CNC",
         kicker: "Outils motorisés",
         description: "Tournage de prototypes et de petites séries sur une Miyano BND-51C2 monobroche à outils motorisés. Ces outils permettent de combiner tournage, perçage et fraisage sur une même pièce cylindrique.",
         machine: "Miyano BND-51C2",
-        detail: "Monobroche · outils motorisés"
+        detail: "Monobroche · outils motorisés",
+        image: "miyano-turret",
+        imageAlt: "Tourelle du tour CNC Miyano BND-51C2 avec outils motorisés à l'atelier EDM-TECH, Sherbrooke"
       },
       {
         name: "Perçage par électroérosion",
@@ -164,14 +168,18 @@ const content = {
         kicker: "Flagship capability",
         description: "Cut internal and external profiles, narrow slots and intricate contours in conductive materials, including parts that have already been hardened. The Charmilles Robofil 240SL uses standard 0.25 mm (0.010 in) wire only.",
         machine: "Charmilles Robofil 240SL",
-        detail: "Standard 0.25 mm (0.010 in) wire"
+        detail: "Standard 0.25 mm (0.010 in) wire",
+        image: "robofil-wire-edm",
+        imageAlt: "Charmilles Robofil 240SL wire EDM cutting submerged in the EDM-TECH shop, Sherbrooke"
       },
       {
         name: "CNC turning",
         kicker: "Live tooling",
         description: "Turn prototypes and small batches on a single-spindle Miyano BND-51C2 with live tooling. Live tooling combines turning, drilling and milling operations on the same cylindrical part.",
         machine: "Miyano BND-51C2",
-        detail: "Single-spindle · live tooling"
+        detail: "Single-spindle · live tooling",
+        image: "miyano-turret",
+        imageAlt: "Miyano BND-51C2 CNC lathe turret with live tooling in the EDM-TECH shop, Sherbrooke"
       },
       {
         name: "EDM drilling",
@@ -190,7 +198,7 @@ const content = {
       },
       {
         name: "Engineering services",
-        description: "Design for manufacturing (DFM), EDM-specific design optimization, material selection assistance, prototype development, fixture design, mechanical problem-solving, and cost optimization through geometry changes."
+        description: "Design for manufacturing (DFM), design optimization specific to EDM, assistance in material selection, prototype development, assembly design, mechanical problem solving and cost optimization through geometry modification."
       }
     ],
     applications: "Industries & applications",
@@ -454,6 +462,14 @@ const styles = `
   }
   .machine { color: var(--copper); margin-top: 8px; }
   .detail { color: var(--titanium); margin-top: 6px; }
+  .machine-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 16px;
+    border: 1px solid var(--divider);
+    background: var(--bg);
+  }
   .kicker {
     font-family: var(--font-mono);
     font-size: 11px;
@@ -877,6 +893,24 @@ export default function App({ lang, page = "home" }) {
                   <h3>{service.name}</h3>
                   <span className="machine">{service.machine}</span>
                   <span className="detail">{service.detail}</span>
+                  {service.image ? (
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcSet={"/images/" + service.image + "-600.webp 600w, /images/" + service.image + "-1200.webp 1200w"}
+                        sizes="(max-width: 900px) 92vw, 30vw"
+                      />
+                      <img
+                        className="machine-photo"
+                        src={"/images/" + service.image + "-1200.jpg"}
+                        srcSet={"/images/" + service.image + "-600.jpg 600w, /images/" + service.image + "-1200.jpg 1200w"}
+                        sizes="(max-width: 900px) 92vw, 30vw"
+                        width="1200"
+                        height="900"
+                        alt={service.imageAlt}
+                      />
+                    </picture>
+                  ) : null}
                   <p>{service.description}</p>
                 </article>
               ))}

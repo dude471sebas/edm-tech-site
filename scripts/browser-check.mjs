@@ -114,9 +114,23 @@ try {
       const response = await page.goto(origin + '/' + lang + '/');
       assert.equal(response.status(), 200);
       await page.locator('.hero-image').evaluate((img) => img.decode());
+      const machinePhotos = page.locator('.machine-photo');
+      assert.equal(await machinePhotos.count(), 2);
+      for (let i = 0; i < 2; i++) {
+        await machinePhotos.nth(i).evaluate((img) => img.decode());
+      }
       await page.screenshot({ path: 'browser-screenshots/' + lang + '-' + width + '.png', fullPage: true });
       assert.equal(await page.locator('html').getAttribute('lang'), lang + '-CA');
       assert.equal(await page.locator('#expertise .flagship article').count(), 3);
+      assert.deepEqual(await machinePhotos.evaluateAll((images) => images.map((img) => img.getAttribute('alt'))), lang === 'fr'
+        ? [
+            "Électroérosion à fil Charmilles Robofil 240SL en coupe immergée à l'atelier EDM-TECH, Sherbrooke",
+            "Tourelle du tour CNC Miyano BND-51C2 avec outils motorisés à l'atelier EDM-TECH, Sherbrooke"
+          ]
+        : [
+            'Charmilles Robofil 240SL wire EDM cutting submerged in the EDM-TECH shop, Sherbrooke',
+            'Miyano BND-51C2 CNC lathe turret with live tooling in the EDM-TECH shop, Sherbrooke'
+          ]);
       assert.equal(await page.locator('#supporting article').count(), 2);
       assert.equal(await page.locator('#applications article').count(), 5);
       assert.equal(await page.locator('#approach .steps li').count(), 6);

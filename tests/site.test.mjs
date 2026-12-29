@@ -30,6 +30,9 @@ const locales = {
       'Capacités d’appui',
       'Rectifieuse plane 6 × 12',
       'Services d’ingénierie',
+      'Conception pour la fabrication (DFM), optimisation de conception propre à l’électroérosion, aide au choix des matériaux, développement de prototypes, conception de montages, résolution de problèmes mécaniques et optimisation des coûts par modification de la géométrie.',
+      'Tourelle du tour CNC Miyano BND-51C2 avec outils motorisés à l&#x27;atelier EDM-TECH, Sherbrooke',
+      'Électroérosion à fil Charmilles Robofil 240SL en coupe immergée à l&#x27;atelier EDM-TECH, Sherbrooke',
       'Industries et applications',
       'Technologie quantique',
       'Photonique et optique',
@@ -67,6 +70,9 @@ const locales = {
       'Supporting capabilities',
       '6 × 12 surface grinder',
       'Engineering services',
+      'Design for manufacturing (DFM), design optimization specific to EDM, assistance in material selection, prototype development, assembly design, mechanical problem solving and cost optimization through geometry modification.',
+      'Miyano BND-51C2 CNC lathe turret with live tooling in the EDM-TECH shop, Sherbrooke',
+      'Charmilles Robofil 240SL wire EDM cutting submerged in the EDM-TECH shop, Sherbrooke',
       'Industries &amp; applications',
       'Quantum technology',
       'Photonics &amp; optics',
@@ -139,6 +145,15 @@ for (const [locale, expected] of Object.entries(locales)) {
       const image = '/images/custom-sensor-' + width + '.webp';
       assert.ok(page.includes(image));
       assert.ok((await stat('dist' + image)).size > 0);
+    }
+    for (const name of ['miyano-turret', 'robofil-wire-edm']) {
+      for (const width of [600, 1200]) {
+        for (const ext of ['webp', 'jpg']) {
+          const image = '/images/' + name + '-' + width + '.' + ext;
+          assert.ok(page.includes(image), locale + ' missing ' + image);
+          assert.ok((await stat('dist' + image)).size > 0);
+        }
+      }
     }
     for (const pattern of banned) {
       assert.equal(pattern.test(page), false, locale + ' contains banned pattern ' + pattern);
