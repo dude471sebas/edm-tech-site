@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
 
 const palette = ['#141719', '#1C2023', '#F2F2EF', '#A8ADB2', '#C98A54', '#808A93', '#343A40'];
@@ -29,14 +29,17 @@ const locales = {
       'Notre expertise',
       'Capacités d’appui',
       'Rectifieuse plane 6 × 12',
-      'Services d’ingénierie',
+      'Soutien à la conception pour la fabrication',
+      'Rétroaction de conception pour la fabrication (DFM), optimisation de conception propre à l’électroérosion, aide au choix des matériaux, développement de prototypes, soutien à la conception d’assemblages, résolution pratique de problèmes mécaniques et réduction des coûts par modification de la géométrie.',
+      'Tourelle du tour CNC Miyano BND-51C2 avec outils motorisés à l&#x27;atelier EDM-TECH, Sherbrooke',
+      'Électroérosion à fil Charmilles Robofil 240SL en coupe immergée à l&#x27;atelier EDM-TECH, Sherbrooke',
       'Industries et applications',
       'Technologie quantique',
       'Photonique et optique',
       'Robotique et mécatronique',
       'Instrumentation scientifique',
       'Fabrication avancée et sous-traitance',
-      'Approche d’ingénierie',
+      'Approche technique',
       'Comprendre l’exigence fonctionnelle',
       'Examiner les plans et les contraintes de fabrication',
       'Recommander des améliorations de matériau et de procédé',
@@ -45,7 +48,7 @@ const locales = {
       'Affiner et passer à la production répétée',
       'Pourquoi EDM-TECH',
       'Accès direct à l’expertise technique',
-      'Ingénierie et fabrication sous un même toit',
+      'Soutien technique et fabrication sous un même toit',
       'Prototypes flexibles et petites séries',
       'Expérience spécialisée en électroérosion',
       'Traitement confidentiel des projets',
@@ -66,14 +69,17 @@ const locales = {
       'Our capabilities',
       'Supporting capabilities',
       '6 × 12 surface grinder',
-      'Engineering services',
+      'Design for manufacturing support',
+      'Design for manufacturing (DFM) feedback, design optimization specific to EDM, help with material selection, prototype development, assembly design support, practical mechanical problem solving and cost reduction through geometry changes.',
+      'Miyano BND-51C2 CNC lathe turret with live tooling in the EDM-TECH shop, Sherbrooke',
+      'Charmilles Robofil 240SL wire EDM cutting submerged in the EDM-TECH shop, Sherbrooke',
       'Industries &amp; applications',
       'Quantum technology',
       'Photonics &amp; optics',
       'Robotics &amp; mechatronics',
       'Scientific instrumentation',
       'Advanced manufacturing / subcontract EDM',
-      'Engineering approach',
+      'Technical approach',
       'Understand the functional requirement',
       'Review drawings and manufacturing constraints',
       'Recommend material and process improvements',
@@ -82,7 +88,7 @@ const locales = {
       'Refine and transition to repeat production',
       'Why EDM-TECH',
       'Direct access to technical expertise',
-      'Engineering and manufacturing under one roof',
+      'Technical support and manufacturing under one roof',
       'Flexible prototype development and small-batch runs',
       'Specialized EDM experience',
       'Confidential project handling',
@@ -139,6 +145,15 @@ for (const [locale, expected] of Object.entries(locales)) {
       const image = '/images/custom-sensor-' + width + '.webp';
       assert.ok(page.includes(image));
       assert.ok((await stat('dist' + image)).size > 0);
+    }
+    for (const name of ['miyano-turret', 'robofil-wire-edm']) {
+      for (const width of [600, 1200]) {
+        for (const ext of ['webp', 'jpg']) {
+          const image = '/images/' + name + '-' + width + '.' + ext;
+          assert.ok(page.includes(image), locale + ' missing ' + image);
+          assert.ok((await stat('dist' + image)).size > 0);
+        }
+      }
     }
     for (const pattern of banned) {
       assert.equal(pattern.test(page), false, locale + ' contains banned pattern ' + pattern);
@@ -529,3 +544,33 @@ for (const expected of socialPages) {
     assert.deepEqual(organization.sameAs, [instagramUrl, facebookUrl]);
   });
 }
+
+async function collectHtmlFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const path = dir + '/' + entry.name;
+    if (entry.isDirectory()) {
+      files.push(...await collectHtmlFiles(path));
+    } else if (entry.name.endsWith('.html')) {
+      files.push(path);
+    }
+  }
+  return files;
+}
+
+test('built site output does not offer reserved engineering titles', async () => {
+  const files = await collectHtmlFiles('dist');
+  assert.ok(files.length > 0);
+  const banned = [
+    /engineering services/i,
+    /services d['’]ingénierie/i,
+    /ingénieur/i
+  ];
+  for (const file of files) {
+    const page = await readFile(file, 'utf8');
+    for (const pattern of banned) {
+      assert.equal(pattern.test(page), false, file + ' contains reserved term ' + pattern);
+    }
+  }
+});

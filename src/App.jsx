@@ -34,21 +34,25 @@ const content = {
     heroAlt: "Capteur de pression et d'humidité conçu et fabriqué sur mesure",
     heroCaption: "CONCEPTION ET FABRICATION SUR MESURE",
     expertise: "Notre expertise",
-    expertiseIntro: "Trois procédés complémentaires, appuyés par la rectification plane et un accompagnement d’ingénierie, pour les besoins de fabrication spécialisés.",
+    expertiseIntro: "Trois procédés complémentaires, appuyés par la rectification plane et un accompagnement technique, pour les besoins de fabrication spécialisés.",
     services: [
       {
         name: "Électroérosion à fil",
         kicker: "Capacité phare",
         description: "Découpe de profils internes et externes, de fentes étroites et de contours complexes dans les matériaux conducteurs, y compris les pièces déjà trempées. La Charmilles Robofil 240SL utilise uniquement le fil standard de 0,25 mm (0,010 po).",
         machine: "Charmilles Robofil 240SL",
-        detail: "Fil standard 0,25 mm (0,010 po)"
+        detail: "Fil standard 0,25 mm (0,010 po)",
+        image: "robofil-wire-edm",
+        imageAlt: "Électroérosion à fil Charmilles Robofil 240SL en coupe immergée à l'atelier EDM-TECH, Sherbrooke"
       },
       {
         name: "Tournage CNC",
         kicker: "Outils motorisés",
         description: "Tournage de prototypes et de petites séries sur une Miyano BND-51C2 monobroche à outils motorisés. Ces outils permettent de combiner tournage, perçage et fraisage sur une même pièce cylindrique.",
         machine: "Miyano BND-51C2",
-        detail: "Monobroche · outils motorisés"
+        detail: "Monobroche · outils motorisés",
+        image: "miyano-turret",
+        imageAlt: "Tourelle du tour CNC Miyano BND-51C2 avec outils motorisés à l'atelier EDM-TECH, Sherbrooke"
       },
       {
         name: "Perçage par électroérosion",
@@ -66,8 +70,8 @@ const content = {
         description: "Surfaces de référence, contrôle d’épaisseur, pièces planes, préparation des pièces et finition."
       },
       {
-        name: "Services d’ingénierie",
-        description: "DFM, optimisation de conception propre à l’électroérosion, aide au choix des matériaux, développement de prototypes, conception de montages, résolution de problèmes mécaniques et optimisation des coûts par modification de la géométrie."
+        name: "Soutien à la conception pour la fabrication",
+        description: "Rétroaction de conception pour la fabrication (DFM), optimisation de conception propre à l’électroérosion, aide au choix des matériaux, développement de prototypes, soutien à la conception d’assemblages, résolution pratique de problèmes mécaniques et réduction des coûts par modification de la géométrie."
       }
     ],
     applications: "Industries et applications",
@@ -79,7 +83,7 @@ const content = {
       ["Instrumentation scientifique", "Logements de capteurs, entretoises, pièces de montage et composants pour les montages d’essai."],
       ["Fabrication avancée et sous-traitance", "Profils complexes, petites séries et travaux d’électroérosion en sous-traitance pour les ateliers et les équipes de fabrication."]
     ],
-    approach: "Approche d’ingénierie",
+    approach: "Approche technique",
     approachIntro: "Un parcours clair, de l’exigence fonctionnelle jusqu’à la production répétée.",
     steps: [
       ["01", "Comprendre l’exigence fonctionnelle"],
@@ -90,10 +94,10 @@ const content = {
       ["06", "Affiner et passer à la production répétée"]
     ],
     why: "Pourquoi EDM-TECH",
-    whyIntro: "Un atelier de Sherbrooke où l’ingénierie et la fabrication restent accessibles.",
+    whyIntro: "Un atelier de Sherbrooke où le soutien technique et la fabrication restent accessibles.",
     reasons: [
       ["Accès direct à l’expertise technique", "Vous discutez du projet avec les personnes qui examinent la géométrie et fabriquent les pièces."],
-      ["Ingénierie et fabrication sous un même toit", "La revue de conception, le choix du procédé et l’usinage se font au même endroit."],
+      ["Soutien technique et fabrication sous un même toit", "La revue de conception, le choix du procédé et l’usinage se font au même endroit."],
       ["Prototypes flexibles et petites séries", "Le développement de prototypes et les petites séries s’adaptent au rythme du projet."],
       ["Expérience spécialisée en électroérosion", "L’électroérosion à fil et le perçage par électroérosion sont au cœur de l’atelier."],
       ["Traitement confidentiel des projets", "Une entente de confidentialité (NDA) est disponible avant la divulgation des plans ou des détails du projet."],
@@ -154,24 +158,28 @@ const content = {
     intro: "Wire EDM, CNC turning and EDM drilling for prototypes, complex components and small production runs.",
     contactButton: "Discuss your project",
     exploreButton: "Explore our capabilities",
-    heroAlt: "Custom-engineered pressure and humidity sensor",
-    heroCaption: "CUSTOM ENGINEERING & MANUFACTURING",
+    heroAlt: "Custom-designed and manufactured pressure and humidity sensor",
+    heroCaption: "CUSTOM DESIGN & MANUFACTURING",
     expertise: "Our capabilities",
-    expertiseIntro: "Three complementary processes, supported by surface grinding and engineering assistance, for specialized manufacturing requirements.",
+    expertiseIntro: "Three complementary processes, supported by surface grinding and design for manufacturing support, for specialized manufacturing requirements.",
     services: [
       {
         name: "Wire EDM",
         kicker: "Flagship capability",
         description: "Cut internal and external profiles, narrow slots and intricate contours in conductive materials, including parts that have already been hardened. The Charmilles Robofil 240SL uses standard 0.25 mm (0.010 in) wire only.",
         machine: "Charmilles Robofil 240SL",
-        detail: "Standard 0.25 mm (0.010 in) wire"
+        detail: "Standard 0.25 mm (0.010 in) wire",
+        image: "robofil-wire-edm",
+        imageAlt: "Charmilles Robofil 240SL wire EDM cutting submerged in the EDM-TECH shop, Sherbrooke"
       },
       {
         name: "CNC turning",
         kicker: "Live tooling",
         description: "Turn prototypes and small batches on a single-spindle Miyano BND-51C2 with live tooling. Live tooling combines turning, drilling and milling operations on the same cylindrical part.",
         machine: "Miyano BND-51C2",
-        detail: "Single-spindle · live tooling"
+        detail: "Single-spindle · live tooling",
+        image: "miyano-turret",
+        imageAlt: "Miyano BND-51C2 CNC lathe turret with live tooling in the EDM-TECH shop, Sherbrooke"
       },
       {
         name: "EDM drilling",
@@ -189,8 +197,8 @@ const content = {
         description: "Reference surfaces, thickness control, flat components, workpiece preparation and finishing."
       },
       {
-        name: "Engineering services",
-        description: "DFM, EDM-specific design optimization, material selection assistance, prototype development, fixture design, mechanical problem-solving, and cost optimization through geometry changes."
+        name: "Design for manufacturing support",
+        description: "Design for manufacturing (DFM) feedback, design optimization specific to EDM, help with material selection, prototype development, assembly design support, practical mechanical problem solving and cost reduction through geometry changes."
       }
     ],
     applications: "Industries & applications",
@@ -202,7 +210,7 @@ const content = {
       ["Scientific instrumentation", "Sensor housings, spacers, mounting hardware and components for test fixtures."],
       ["Advanced manufacturing / subcontract EDM", "Complex profiles, small batches and subcontract EDM work for shops and manufacturing teams."]
     ],
-    approach: "Engineering approach",
+    approach: "Technical approach",
     approachIntro: "A clear path from the functional requirement through to repeat production.",
     steps: [
       ["01", "Understand the functional requirement"],
@@ -213,10 +221,10 @@ const content = {
       ["06", "Refine and transition to repeat production"]
     ],
     why: "Why EDM-TECH",
-    whyIntro: "A Sherbrooke shop where engineering and manufacturing stay accessible.",
+    whyIntro: "A Sherbrooke shop where technical support and manufacturing stay accessible.",
     reasons: [
       ["Direct access to technical expertise", "You discuss the project with the people who review the geometry and manufacture the parts."],
-      ["Engineering and manufacturing under one roof", "Design review, process selection and machining happen in the same shop."],
+      ["Technical support and manufacturing under one roof", "Design review, process selection and machining happen in the same shop."],
       ["Flexible prototype development and small-batch runs", "Prototype development and small-batch runs can follow the pace of the project."],
       ["Specialized EDM experience", "Wire EDM and EDM drilling are central to the shop’s work."],
       ["Confidential project handling", "An NDA is available before drawings or project details are disclosed."],
@@ -454,6 +462,14 @@ const styles = `
   }
   .machine { color: var(--copper); margin-top: 8px; }
   .detail { color: var(--titanium); margin-top: 6px; }
+  .machine-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 16px;
+    border: 1px solid var(--divider);
+    background: var(--bg);
+  }
   .kicker {
     font-family: var(--font-mono);
     font-size: 11px;
@@ -877,6 +893,24 @@ export default function App({ lang, page = "home" }) {
                   <h3>{service.name}</h3>
                   <span className="machine">{service.machine}</span>
                   <span className="detail">{service.detail}</span>
+                  {service.image ? (
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcSet={"/images/" + service.image + "-600.webp 600w, /images/" + service.image + "-1200.webp 1200w"}
+                        sizes="(max-width: 900px) 92vw, 30vw"
+                      />
+                      <img
+                        className="machine-photo"
+                        src={"/images/" + service.image + "-1200.jpg"}
+                        srcSet={"/images/" + service.image + "-600.jpg 600w, /images/" + service.image + "-1200.jpg 1200w"}
+                        sizes="(max-width: 900px) 92vw, 30vw"
+                        width="1200"
+                        height="900"
+                        alt={service.imageAlt}
+                      />
+                    </picture>
+                  ) : null}
                   <p>{service.description}</p>
                 </article>
               ))}
