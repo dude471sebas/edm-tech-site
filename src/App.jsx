@@ -28,7 +28,7 @@ const content = {
     pitstopTeaserCta: "Ouvrir la revue",
     eyebrow: "SHERBROOKE · QUÉBEC",
     title: "L’usinage de précision pour vos défis techniques.",
-    intro: "Électroérosion à fil, tournage CNC et perçage par électroérosion pour les prototypes, les pièces complexes et les petites séries.",
+    intro: "Électroérosion à fil, tournage CNC, perçage par électroérosion et extraction de tarauds brisés pour les prototypes, les pièces complexes et les petites séries.",
     contactButton: "Discuter de votre projet",
     exploreButton: "Découvrir notre expertise",
     heroAlt: "Capteur de pression et d'humidité conçu et fabriqué sur mesure",
@@ -39,9 +39,8 @@ const content = {
       {
         name: "Électroérosion à fil",
         kicker: "Capacité phare",
-        description: "Découpe de profils internes et externes, de fentes étroites et de contours complexes dans les matériaux conducteurs, y compris les pièces déjà trempées. La Charmilles Robofil 240SL utilise uniquement le fil standard de 0,25 mm (0,010 po).",
+        description: "Découpe de profils internes et externes, de fentes étroites et de contours complexes dans les matériaux conducteurs, y compris les pièces déjà trempées.",
         machine: "Charmilles Robofil 240SL",
-        detail: "Fil standard 0,25 mm (0,010 po)",
         image: "robofil-wire-edm",
         imageAlt: "Électroérosion à fil Charmilles Robofil 240SL en coupe immergée à l'atelier EDM-TECH, Sherbrooke"
       },
@@ -56,8 +55,8 @@ const content = {
       },
       {
         name: "Perçage par électroérosion",
-        kicker: "Trous de départ et passages",
-        description: "La Castek SD16 perce les trous de départ pour l’électroérosion à fil, les trous de petit diamètre dans les matériaux conducteurs et trempés, les passages de refroidissement et les pièces fluidiques expérimentales.",
+        kicker: "Trous de départ, tarauds brisés et passages",
+        description: "La Castek SD16 perce les trous de départ pour l’électroérosion à fil et assure l’extraction de tarauds brisés dans les pièces, ainsi que les trous de petit diamètre dans les matériaux conducteurs et trempés, les passages de refroidissement et les pièces fluidiques expérimentales.",
         machine: "Castek SD16",
         detail: "Matériaux conducteurs et trempés",
         image: "castek-edm-drill",
@@ -101,7 +100,7 @@ const content = {
       ["Accès direct à l’expertise technique", "Vous discutez du projet avec les personnes qui examinent la géométrie et fabriquent les pièces."],
       ["Soutien technique et fabrication sous un même toit", "La revue de conception, le choix du procédé et l’usinage se font au même endroit."],
       ["Prototypes flexibles et petites séries", "Le développement de prototypes et les petites séries s’adaptent au rythme du projet."],
-      ["Expérience spécialisée en électroérosion", "L’électroérosion à fil et le perçage par électroérosion sont au cœur de l’atelier."],
+      ["Expérience spécialisée en électroérosion", "L’électroérosion à fil, le perçage par électroérosion et l’extraction de tarauds brisés sont au cœur de l’atelier."],
       ["Traitement confidentiel des projets", "Une entente de confidentialité (NDA) est disponible avant la divulgation des plans ou des détails du projet."],
       ["Fabrication canadienne", "Les travaux sont réalisés à Sherbrooke, au Québec."]
     ],
@@ -157,7 +156,7 @@ const content = {
     pitstopTeaserCta: "Open the brief",
     eyebrow: "SHERBROOKE · QUÉBEC",
     title: "Precision manufacturing for engineering challenges.",
-    intro: "Wire EDM, CNC turning and EDM drilling for prototypes, complex components and small production runs.",
+    intro: "Wire EDM, CNC turning, EDM drilling and broken tap extraction for prototypes, complex components and small production runs.",
     contactButton: "Discuss your project",
     exploreButton: "Explore our capabilities",
     heroAlt: "Custom-designed and manufactured pressure and humidity sensor",
@@ -168,9 +167,8 @@ const content = {
       {
         name: "Wire EDM",
         kicker: "Flagship capability",
-        description: "Cut internal and external profiles, narrow slots and intricate contours in conductive materials, including parts that have already been hardened. The Charmilles Robofil 240SL uses standard 0.25 mm (0.010 in) wire only.",
+        description: "Cut internal and external profiles, narrow slots and intricate contours in conductive materials, including parts that have already been hardened.",
         machine: "Charmilles Robofil 240SL",
-        detail: "Standard 0.25 mm (0.010 in) wire",
         image: "robofil-wire-edm",
         imageAlt: "Charmilles Robofil 240SL wire EDM cutting submerged in the EDM-TECH shop, Sherbrooke"
       },
@@ -185,8 +183,8 @@ const content = {
       },
       {
         name: "EDM drilling",
-        kicker: "Starter holes and passages",
-        description: "The Castek SD16 drills wire EDM starter holes, small-diameter holes in conductive and hardened materials, cooling passages, and experimental fluid parts.",
+        kicker: "Starter holes, broken taps and passages",
+        description: "The Castek SD16 drills wire EDM starter holes and removes broken taps from parts, along with small-diameter holes in conductive and hardened materials, cooling passages, and experimental fluid parts.",
         machine: "Castek SD16",
         detail: "Conductive and hardened materials",
         image: "castek-edm-drill",
@@ -230,7 +228,7 @@ const content = {
       ["Direct access to technical expertise", "You discuss the project with the people who review the geometry and manufacture the parts."],
       ["Technical support and manufacturing under one roof", "Design review, process selection and machining happen in the same shop."],
       ["Flexible prototype development and small-batch runs", "Prototype development and small-batch runs can follow the pace of the project."],
-      ["Specialized EDM experience", "Wire EDM and EDM drilling are central to the shop’s work."],
+      ["Specialized EDM experience", "Wire EDM, EDM drilling and broken tap extraction are central to the shop’s work."],
       ["Confidential project handling", "An NDA is available before drawings or project details are disclosed."],
       ["Canadian manufacturing", "Work is carried out in Sherbrooke, Québec."]
     ],
@@ -896,7 +894,7 @@ export default function App({ lang, page = "home" }) {
                   <div className="kicker">{service.kicker}</div>
                   <h3>{service.name}</h3>
                   <span className="machine">{service.machine}</span>
-                  <span className="detail">{service.detail}</span>
+                  {service.detail ? <span className="detail">{service.detail}</span> : null}
                   {service.image ? (
                     <picture>
                       <source

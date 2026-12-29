@@ -34,6 +34,8 @@ const locales = {
       'Tourelle du tour CNC Miyano BND-51C2 avec outils motorisés à l&#x27;atelier EDM-TECH, Sherbrooke',
       'Électroérosion à fil Charmilles Robofil 240SL en coupe immergée à l&#x27;atelier EDM-TECH, Sherbrooke',
       'Perceuse EDM Castek avec électrode en laiton perçant un trou de départ à l&#x27;atelier',
+      'extraction de tarauds brisés',
+      'Trous de départ, tarauds brisés et passages',
       'Industries et applications',
       'Technologie quantique',
       'Photonique et optique',
@@ -62,7 +64,7 @@ const locales = {
       'Langue préférée',
       'Besoin d’une NDA'
     ],
-    facts: ['0,25 mm', '0,010 po', 'monobroche', 'outils motorisés', 'trous de départ']
+    facts: ['monobroche', 'outils motorisés', 'trous de départ']
   },
   en: {
     heading: 'Precision manufacturing for engineering challenges.',
@@ -75,6 +77,9 @@ const locales = {
       'Miyano BND-51C2 CNC lathe turret with live tooling in the EDM-TECH shop, Sherbrooke',
       'Charmilles Robofil 240SL wire EDM cutting submerged in the EDM-TECH shop, Sherbrooke',
       'Castek EDM drill with brass electrode drilling a start hole in the shop',
+      'broken tap extraction',
+      'removes broken taps from parts',
+      'Starter holes, broken taps and passages',
       'Industries &amp; applications',
       'Quantum technology',
       'Photonics &amp; optics',
@@ -103,7 +108,7 @@ const locales = {
       'Preferred language',
       'NDA requirement'
     ],
-    facts: ['0.25 mm', '0.010 in', 'single-spindle', 'live tooling', 'starter holes']
+    facts: ['single-spindle', 'live tooling', 'starter holes']
   }
 };
 
@@ -168,6 +173,40 @@ for (const [locale, expected] of Object.entries(locales)) {
   });
 }
 
+test('EN and FR home pages mention broken tap extraction', async () => {
+  const en = await readFile('dist/en/index.html', 'utf8');
+  const fr = await readFile('dist/fr/index.html', 'utf8');
+  assert.ok(en.includes('broken tap extraction'), 'EN missing broken tap extraction');
+  assert.ok(en.includes('removes broken taps from parts'), 'EN missing removes broken taps from parts');
+  assert.ok(fr.includes('extraction de tarauds brisés') || fr.includes('Extraction de tarauds brisés'), 'FR missing extraction de tarauds brisés');
+});
+
+const wireSizeMentions = [
+  /0[,.]25/,
+  /0[,.]010/,
+  /wire diameters?/i,
+  /wire sizes?/i,
+  /diamètres? d[eu] fil/i,
+  /diamètre du fil/i,
+  /plusieurs diamètres/i,
+  /several wire/i,
+  /fil standard/i,
+  /standard .{0,20}wire/i,
+  /uniquement le fil/i,
+  /wire only/i
+];
+
+test('EN and FR home pages do not mention wire size or wire diameter', async () => {
+  for (const path of ['dist/index.html', 'dist/fr/index.html', 'dist/en/index.html']) {
+    const page = await readFile(path, 'utf8');
+    for (const pattern of wireSizeMentions) {
+      assert.equal(pattern.test(page), false, path + ' contains wire-size mention ' + pattern);
+    }
+    assert.equal(page.includes('0.25 mm only'), false, path + ' contains 0.25 mm only');
+    assert.equal(page.includes('uniquement le fil'), false, path + ' contains uniquement le fil');
+  }
+});
+
 test('root, sitemap and robots remain crawlable', async () => {
   const root = await readFile('dist/index.html', 'utf8');
   const sitemap = await readFile('dist/sitemap.xml', 'utf8');
@@ -205,7 +244,7 @@ const pitstopLocales = {
     nav: 'Revue',
     filters: ['Tous', 'Électroérosion à fil', 'Flexures et robotique', 'Photonique', 'Quantique'],
     guides: [
-      'Rayon intérieur minimal et saignée en électroérosion à fil (fil standard 0,25 mm)',
+      'Rayon intérieur minimal et saignée en électroérosion à fil',
       'Acier inoxydable 17-4 PH ou 15-5 PH pour les mécanismes de précision',
       'Préparer un dessin prêt pour la fabrication et une demande de prix rapide'
     ],
@@ -213,8 +252,8 @@ const pitstopLocales = {
       'Rayon de coin et saignée en électroérosion à fil',
       'Conversion métrique / impérial et masse de barre',
       'Estimations seulement. Ces outils ne promettent aucune tolérance réalisable, aucun prix et aucune acceptation de fabrication.',
-      '0,25 mm / 0,010 po (standard)',
-      'référence seulement'
+      '0,25 mm / 0,010 po',
+      '0,20 mm'
     ],
     takeaway: 'À retenir en atelier'
   },
@@ -226,7 +265,7 @@ const pitstopLocales = {
     nav: 'Brief',
     filters: ['All', 'Wire EDM', 'Flexures &amp; Robotics', 'Photonics', 'Quantum'],
     guides: [
-      'Wire EDM minimum internal radius and overcut (0.25 mm standard wire)',
+      'Wire EDM minimum internal radius and overcut',
       '17-4 PH vs. 15-5 PH stainless steel for precision mechanisms',
       'Preparing a manufacturing-ready drawing for a fast RFQ'
     ],
@@ -234,8 +273,8 @@ const pitstopLocales = {
       'Wire EDM corner radius and kerf',
       'Metric / imperial conversion and stock weight',
       'Estimates only. These tools never promise achievable tolerances, pricing, or manufacturing acceptance.',
-      '0.25 mm / 0.010 in (standard)',
-      'reference only'
+      '0.25 mm / 0.010 in',
+      '0.20 mm'
     ],
     takeaway: 'Shop-floor takeaway'
   }
@@ -435,7 +474,7 @@ const socialPages = [
     locale: 'fr_CA',
     alternateLocale: 'en_CA',
     title: 'EDM-TECH | Électroérosion et tournage CNC à Sherbrooke',
-    description: 'Atelier à Sherbrooke spécialisé en électroérosion à fil, tournage CNC et perçage par électroérosion pour les prototypes et les petites séries.',
+    description: 'Atelier à Sherbrooke spécialisé en électroérosion à fil, tournage CNC, perçage par électroérosion et extraction de tarauds brisés pour les prototypes et les petites séries.',
     url: 'https://www.edm-tech.ca/fr/'
   },
   {
@@ -444,7 +483,7 @@ const socialPages = [
     locale: 'fr_CA',
     alternateLocale: 'en_CA',
     title: 'EDM-TECH | Électroérosion et tournage CNC à Sherbrooke',
-    description: 'Atelier à Sherbrooke spécialisé en électroérosion à fil, tournage CNC et perçage par électroérosion pour les prototypes et les petites séries.',
+    description: 'Atelier à Sherbrooke spécialisé en électroérosion à fil, tournage CNC, perçage par électroérosion et extraction de tarauds brisés pour les prototypes et les petites séries.',
     url: 'https://www.edm-tech.ca/fr/'
   },
   {
@@ -453,7 +492,7 @@ const socialPages = [
     locale: 'en_CA',
     alternateLocale: 'fr_CA',
     title: 'EDM-TECH | EDM and CNC Turning in Sherbrooke',
-    description: 'Sherbrooke machine shop providing wire EDM, CNC turning and EDM drilling for prototypes and small production runs.',
+    description: 'Sherbrooke machine shop providing wire EDM, CNC turning, EDM drilling and broken tap extraction for prototypes and small production runs.',
     url: 'https://www.edm-tech.ca/en/'
   },
   {
