@@ -59,7 +59,9 @@ const content = {
         kicker: "Trous de départ et passages",
         description: "La Castek SD16 perce les trous de départ pour l’électroérosion à fil, les trous de petit diamètre dans les matériaux conducteurs et trempés, les passages de refroidissement et les pièces fluidiques expérimentales.",
         machine: "Castek SD16",
-        detail: "Matériaux conducteurs et trempés"
+        detail: "Matériaux conducteurs et trempés",
+        image: "castek-edm-drill",
+        imageAlt: "Perceuse EDM Castek avec électrode en laiton perçant un trou de départ à l'atelier"
       }
     ],
     supporting: "Capacités d’appui",
@@ -186,7 +188,9 @@ const content = {
         kicker: "Starter holes and passages",
         description: "The Castek SD16 drills wire EDM starter holes, small-diameter holes in conductive and hardened materials, cooling passages, and experimental fluid parts.",
         machine: "Castek SD16",
-        detail: "Conductive and hardened materials"
+        detail: "Conductive and hardened materials",
+        image: "castek-edm-drill",
+        imageAlt: "Castek EDM drill with brass electrode drilling a start hole in the shop"
       }
     ],
     supporting: "Supporting capabilities",
@@ -907,6 +911,7 @@ export default function App({ lang, page = "home" }) {
                         sizes="(max-width: 900px) 92vw, 30vw"
                         width="1200"
                         height="900"
+                        loading="lazy"
                         alt={service.imageAlt}
                       />
                     </picture>
